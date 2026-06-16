@@ -1,0 +1,3418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>Office Quest — BCG GRE 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Exo+2:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --g:#00c853;--g2:#00a651;--g3:#007a3d;
+  --gold:#FFD700;--gold2:#FFA500;--gold3:#8B6914;
+  --neon:#39FF14;--neonb:rgba(57,255,20,.18);
+  --sky-top:#000510;--sky-mid:#001020;--sky-bot:#002510;
+  --dark:#000508;--panel:rgba(0,8,20,.96);
+  --cape1:#00e676;--cape2:#00a651;--cape3:#004d25;
+  --chrome1:#e8f4fd;--chrome2:#a8c8e8;--chrome3:#5080a0;
+  --suit1:#00c853;--suit2:#00a651;--suit3:#006b30;
+  --skin1:#f5c5a3;--skin2:#e8a87c;
+  --acc:#FF3D71;--blue:#0080FF;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--dark);
+  font-family:'Exo 2',sans-serif;user-select:none;color:#fff}
+.ob{font-family:'Orbitron',monospace}
+.px{font-family:'Press Start 2P',monospace}
+
+/* scanline CRT effect */
+/* Password modal — shown by setting display:flex directly */
+#pw-modal{display:none}
+#pw-modal.show{display:flex!important}
+/* Override overflow:hidden on body when modal open */
+body.pw-open{overflow:visible!important}
+
+body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.08) 1px,transparent 1px,transparent 2px)}
+/* vignette */
+body::after{content:'';position:fixed;inset:0;z-index:9997;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6) 100%)}
+
+.screen{display:none;position:absolute;inset:0;z-index:10;
+  align-items:center;justify-content:center;flex-direction:column}
+.screen.active{display:flex}
+
+/* ══════════════════════════════════
+   WELCOME
+══════════════════════════════════ */
+#sw{background:radial-gradient(ellipse at 30% 40%,#001a30 0%,#000510 60%,#001a08 100%)}
+
+/* animated grid background */
+#sw::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,200,83,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,200,83,.06) 1px,transparent 1px);
+  background-size:40px 40px;animation:gridMove 20s linear infinite;pointer-events:none}
+@keyframes gridMove{from{background-position:0 0}to{background-position:40px 40px}}
+
+.wcard{position:relative;background:rgba(0,8,20,.92);
+  border:1px solid rgba(0,200,83,.4);border-radius:20px;
+  padding:clamp(20px,4vw,40px) clamp(22px,4vw,44px);
+  max-width:min(480px,94vw);width:100%;text-align:center;
+  box-shadow:0 0 60px rgba(0,200,83,.15),0 0 120px rgba(0,200,83,.06),
+             inset 0 1px 0 rgba(0,200,83,.2);
+  animation:cardIn .7s cubic-bezier(.34,1.4,.64,1)}
+/* corner accents */
+.wcard::before,.wcard::after{content:'';position:absolute;width:20px;height:20px;border-color:var(--g);border-style:solid}
+.wcard::before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-radius:20px 0 0 0}
+.wcard::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-radius:0 0 20px 0}
+@keyframes cardIn{from{transform:translateY(50px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+/* glowing logo */
+.glogo{font-family:'Orbitron',monospace;font-size:clamp(22px,5vw,38px);font-weight:900;
+  letter-spacing:.08em;line-height:1.2;margin:.4rem 0 .15rem;
+  background:linear-gradient(135deg,#00e676 0%,#FFD700 50%,#00e676 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 20px rgba(0,230,118,.5));background-size:200% 100%;
+  animation:logoShine 3s ease-in-out infinite}
+@keyframes logoShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.gtag{font-size:clamp(6px,1vw,8px);letter-spacing:.18em;color:rgba(0,200,83,.5);
+  margin-bottom:1.1rem;font-family:'Orbitron',monospace}
+.wpills{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.wp{font-size:clamp(8px,1.1vw,10px);
+  background:rgba(0,200,83,.06);border:1px solid rgba(0,200,83,.25);
+  color:rgba(0,200,83,.8);padding:4px 10px;border-radius:4px;font-weight:700;
+  font-family:'Orbitron',monospace;letter-spacing:.05em}
+.fi{width:100%;background:rgba(0,200,83,.04);border:1px solid rgba(0,200,83,.25);
+  border-radius:8px;padding:.76rem 1rem;font-family:'Exo 2',sans-serif;
+  font-size:.95rem;font-weight:600;color:#fff;outline:none;transition:all .3s;margin:.32rem 0}
+.fi:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,200,83,.12),0 0 20px rgba(0,200,83,.1)}
+.fi::placeholder{color:rgba(255,255,255,.2)}
+.btn{border:none;cursor:pointer;font-family:'Orbitron',monospace;
+  transition:all .2s;font-weight:700;letter-spacing:.06em}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn-g{background:linear-gradient(135deg,#00c853,#00a651);
+  box-shadow:0 0 20px rgba(0,200,83,.4),0 5px 0 #003d1a;
+  color:#000;padding:.9rem 1.5rem;font-size:.58rem;width:100%;border-radius:8px}
+.btn-g:hover{box-shadow:0 0 30px rgba(0,200,83,.6),0 5px 0 #003d1a}
+.btn-r{background:linear-gradient(135deg,#FF3D71,#c0392b);
+  box-shadow:0 0 16px rgba(255,61,113,.35),0 4px 0 #6a0a18;
+  color:#fff;padding:.8rem 1.4rem;font-size:.55rem;border-radius:8px}
+.btn-gold{background:linear-gradient(135deg,#FFD700,#FFA500);
+  box-shadow:0 0 20px rgba(255,215,0,.35),0 5px 0 #8B6914;
+  color:#000;padding:.9rem 1.5rem;font-size:.58rem;width:100%;border-radius:8px}
+.admlink{margin-top:12px;font-size:8px;color:rgba(0,200,83,.25);cursor:pointer;
+  text-decoration:none;font-family:'Orbitron',monospace;letter-spacing:.1em}
+.admlink:hover{color:rgba(0,200,83,.6)}
+
+/* ══════════════════════════════════
+   HOW TO PLAY
+══════════════════════════════════ */
+#sht{background:radial-gradient(ellipse at 50% 50%,#001520 0%,#000510 100%)}
+.htcard{background:rgba(0,8,20,.95);border:1px solid rgba(0,200,83,.35);border-radius:16px;
+  padding:clamp(16px,4vw,30px);max-width:min(540px,94vw);width:100%;
+  max-height:92vh;overflow-y:auto;box-shadow:0 0 60px rgba(0,200,83,.12)}
+.htcard::-webkit-scrollbar{width:4px}
+.htcard::-webkit-scrollbar-thumb{background:rgba(0,200,83,.35);border-radius:3px}
+.rule{display:flex;gap:12px;align-items:flex-start;
+  background:rgba(0,200,83,.04);border-radius:8px;
+  padding:.65rem .85rem;margin:.38rem 0;border-left:2px solid;
+  font-size:.88rem;line-height:1.65;font-weight:600}
+.rule:nth-child(1){border-color:var(--g)}
+.rule:nth-child(2){border-color:var(--gold)}
+.rule:nth-child(3){border-color:var(--acc)}
+.rule:nth-child(4){border-color:var(--blue)}
+.ri{font-size:1.2rem;flex-shrink:0}
+.brow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.brow .btn{flex:1}
+
+/* ══════════════════════════════════
+   GAME CANVAS WORLD
+══════════════════════════════════ */
+#sg{display:none;z-index:5}
+#sg.active{display:block}
+#gwrap{width:100%;height:100vh;position:relative;overflow:hidden}
+
+/* HYPER-REALISTIC SKY - layered parallax atmosphere */
+#sky{position:absolute;inset:0;transition:background 1.2s ease}
+
+/* ── PER-DAY SKY THEMES ── */
+/* Day 1: Early morning office — deep navy to amber horizon */
+#sky.d1{background:linear-gradient(180deg,#07001a 0%,#0d0535 25%,#1a0a4a 45%,#2a1040 60%,#3d1a10 78%,#6b2a05 90%,#8b3a00 100%)}
+/* Day 2: Focus & productivity — midnight blue, electric */
+#sky.d2{background:linear-gradient(180deg,#000510 0%,#00071a 20%,#001035 40%,#001a50 60%,#002040 75%,#001830 90%,#001020 100%)}
+/* Day 3: Ambient environment — dawn purple-gold */
+#sky.d3{background:linear-gradient(180deg,#0a0020 0%,#180840 20%,#2d0a60 40%,#4a1060 55%,#6a1850 70%,#8a2830 82%,#aa4010 92%,#c85a00 100%)}
+/* Day 4: Ergonomics — cool blue-grey office morning */
+#sky.d4{background:linear-gradient(180deg,#060810 0%,#0a1020 20%,#0d1830 40%,#102030 55%,#152838 70%,#1a3040 82%,#203848 92%,#253f50 100%)}
+/* Day 5: Delhi home office — warm amber dusty sunrise */
+#sky.d5{background:linear-gradient(180deg,#0a0500 0%,#180a00 20%,#2d1400 38%,#4a2000 52%,#6b3000 65%,#8b4010 78%,#a85020 88%,#c06820 100%)}
+/* Day 6: Recruit culture — vibrant inspiring sunset */
+#sky.d6{background:linear-gradient(180deg,#050010 0%,#100020 20%,#200040 35%,#3d006a 50%,#600090 62%,#8000a0 72%,#a02060 82%,#c04020 92%,#d06000 100%)}
+/* Day 7: Meeting room chaos — dramatic red-orange storm */
+#sky.d7{background:linear-gradient(180deg,#080005 0%,#140008 18%,#280010 35%,#400015 50%,#580818 62%,#6a1010 72%,#782012 82%,#8a3010 92%,#9a4008 100%)}
+/* Day 8: Digital signage — neon cyan tech night */
+#sky.d8{background:linear-gradient(180deg,#000508 0%,#000c14 20%,#001520 35%,#001c2a 50%,#002030 65%,#001828 78%,#001020 88%,#000810 100%)}
+/* Day 9: Sustainability — lush green dawn */
+#sky.d9{background:linear-gradient(180deg,#000a03 0%,#001506 18%,#002a0a 35%,#004010 50%,#005a14 62%,#00701a 72%,#008020 82%,#209020 90%,#50a030 100%)}
+/* Day 10: Big picture — cosmic gold finale */
+#sky.d10{background:linear-gradient(180deg,#050008 0%,#0a0018 18%,#150030 32%,#250050 45%,#380060 56%,#500040 67%,#6a1020 76%,#8a3010 85%,#b05008 93%,#d08000 100%)}
+
+/* nebula blobs */
+.nebula{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;opacity:.14}
+
+/* star canvas */
+#starCvs{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+/* distant city skyline silhouette */
+#cityline{position:absolute;bottom:90px;left:0;right:0;height:200px;z-index:1;
+  background:linear-gradient(180deg,transparent 0%,rgba(0,30,10,.6) 100%)}
+
+/* GROUND - themed per day */
+#gnd{position:absolute;bottom:0;left:0;right:0;height:90px;z-index:3;transition:all .8s}
+#gnd-grass{position:absolute;bottom:90px;left:0;right:0;height:24px;transition:background .8s;
+  background:linear-gradient(180deg,#3d8b37 0%,#2d7a27 40%,#1f5f1a 100%);
+  box-shadow:0 -2px 8px rgba(61,139,55,.4),0 2px 0 rgba(0,0,0,.5)}
+#gnd-grass::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(255,255,255,.03) 3px,rgba(255,255,255,.03) 6px)}
+#gnd-soil{position:absolute;bottom:0;left:0;right:0;height:90px;transition:background .8s;
+  background:linear-gradient(180deg,#3a2010 0%,#2a1808 40%,#1a0e04 100%)}
+#gnd-soil::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 79px,rgba(255,255,255,.02) 79px,rgba(255,255,255,.02) 80px),
+             repeating-linear-gradient(0deg,transparent,transparent 19px,rgba(255,255,255,.02) 19px,rgba(255,255,255,.02) 20px)}
+#gnd-root{position:absolute;bottom:89px;left:0;right:0;height:2px;transition:background .8s;
+  background:linear-gradient(90deg,transparent,rgba(100,200,80,.4),transparent);
+  animation:gshine 5s linear infinite}
+@keyframes gshine{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+
+/* world container */
+#world{position:absolute;bottom:114px;left:0;width:5600px;height:calc(100vh - 114px);z-index:2;will-change:transform}
+
+/* platform - mossy stone */
+.plf{position:absolute;height:22px;border-radius:8px;
+  background:linear-gradient(180deg,#3a7a2a 0%,#2d6020 50%,#1e4015 100%);
+  border-top:3px solid #5aaa3a;border-bottom:2px solid #0d2008;
+  box-shadow:0 6px 20px rgba(0,0,0,.7),0 2px 0 rgba(100,200,80,.2),inset 0 1px 0 rgba(255,255,255,.1)}
+.plf::before{content:'';position:absolute;top:3px;left:4px;right:4px;height:2px;
+  background:rgba(255,255,255,.12);border-radius:2px}
+/* stone crack detail */
+.plf::after{content:'';position:absolute;inset:0;border-radius:8px;
+  background:repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(0,0,0,.15) 29px,rgba(0,0,0,.15) 30px)}
+
+/* ? BLOCK - shiny gold */
+.cblock{position:absolute;width:56px;height:56px;border-radius:10px;
+  background:linear-gradient(145deg,#FFE566 0%,#FFD700 30%,#FFA500 70%,#CC8800 100%);
+  border:3px solid #FFE033;
+  box-shadow:0 8px 0 #8B5500,0 10px 30px rgba(255,180,0,.5),
+             inset 0 2px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.2);
+  display:flex;align-items:center;justify-content:center;overflow:visible}
+.cblock .qlbl{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;
+  color:#6a3000;text-shadow:0 2px 4px rgba(0,0,0,.3),0 -1px 0 rgba(255,255,255,.4)}
+/* rotating shine on block */
+.cblock::before{content:'';position:absolute;inset:-3px;border-radius:12px;
+  background:conic-gradient(transparent 0deg,rgba(255,255,255,.3) 60deg,transparent 120deg,transparent 180deg,rgba(255,255,255,.15) 240deg,transparent 300deg,transparent 360deg);
+  animation:blockSpin 3s linear infinite;pointer-events:none}
+@keyframes blockSpin{to{transform:rotate(360deg)}}
+/* block pulse glow */
+.cblock::after{content:'';position:absolute;inset:-8px;border-radius:18px;
+  background:rgba(255,200,0,.18);animation:blockPulse 1.5s ease-in-out infinite}
+@keyframes blockPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.cblock.hit{background:linear-gradient(145deg,#8a7022 0%,#b09040 50%,#8a7022 100%);
+  box-shadow:0 3px 0 #553300;animation:blockBump .3s ease}
+.cblock.hit::before{display:none}
+.cblock.hit::after{display:none}
+@keyframes blockBump{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}70%{transform:translateY(3px)}}
+
+/* DISTANT BUILDINGS */
+.obldg{position:absolute;bottom:0}
+.bwin-cell{border-radius:1px}
+.bwin-cell.on{background:rgba(255,240,100,.8);box-shadow:0 0 4px rgba(255,240,100,.6)}
+.bwin-cell.off{background:rgba(20,30,60,.9)}
+
+/* FLAG */
+.cpflag{position:absolute;bottom:0}
+.fp{width:7px;height:100px;margin:0 auto;border-radius:4px;
+  background:linear-gradient(180deg,#e0e0e0 0%,#909090 50%,#505050 100%);
+  box-shadow:2px 0 6px rgba(0,0,0,.5)}
+.fb{width:44px;height:30px;position:absolute;top:4px;left:7px;
+  background:linear-gradient(135deg,#00c853,#FFD700 50%,#00c853);
+  clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%);
+  animation:fw .7s ease-in-out infinite alternate;
+  box-shadow:0 2px 8px rgba(0,200,83,.4)}
+@keyframes fw{from{clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%)}
+  to{clip-path:polygon(0 0,100% 8%,72% 50%,100% 92%,0 100%)}}
+.fbase{width:22px;height:9px;background:#404040;border-radius:3px;margin:0 auto}
+
+/* WORLD SIGN - holographic */
+.wsign{position:absolute;border-radius:6px;padding:.3rem .7rem;
+  font-family:'Orbitron',monospace;font-size:.32rem;white-space:nowrap;
+  animation:sBob 3s ease-in-out infinite;backdrop-filter:blur(4px)}
+@keyframes sBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* GOAL */
+.goalz{position:absolute;bottom:0;text-align:center}
+.gcastle{font-size:6rem;display:block;
+  filter:drop-shadow(0 0 30px rgba(255,215,0,.9));
+  animation:cglow 2s ease-in-out infinite alternate}
+@keyframes cglow{from{filter:drop-shadow(0 0 20px rgba(255,215,0,.5))}
+  to{filter:drop-shadow(0 0 60px rgba(255,215,0,1)) drop-shadow(0 0 80px rgba(0,200,83,.5))}}
+.glbl{font-family:'Orbitron',monospace;font-size:.42rem;color:var(--gold);
+  margin-top:.3rem;letter-spacing:.1em;font-weight:900;
+  text-shadow:0 0 10px rgba(255,215,0,.8)}
+.gring{position:absolute;top:-25px;left:50%;transform:translateX(-50%);
+  width:90px;height:90px;border:2px solid rgba(255,215,0,.4);border-radius:50%;
+  animation:rPulse 1.5s ease-in-out infinite;box-shadow:0 0 20px rgba(255,215,0,.3)}
+@keyframes rPulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.3}
+  50%{transform:translateX(-50%) scale(1.5);opacity:.8}}
+
+/* deco */
+.dgem{position:absolute;animation:gSpin 3s linear infinite;font-size:1.2rem;
+  filter:drop-shadow(0 0 6px rgba(255,215,0,.6))}
+@keyframes gSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg) scale(1)}}
+.dcloud{position:absolute;pointer-events:none;opacity:.15;font-size:2.5rem;
+  animation:cDrift var(--cd,8s) ease-in-out infinite alternate;filter:blur(1px)}
+@keyframes cDrift{from{transform:translateX(0)}to{transform:translateX(25px)}}
+
+/* ══════════════════════════════════
+   BCG SUPER HUMAN - CHARACTER ART
+   Rendered as inline SVG per frame
+══════════════════════════════════ */
+#player{will-change:transform,bottom;position:fixed;bottom:114px;left:40%;transform:translateX(-50%);width:64px;height:96px;z-index:20;margin-left:-32px;
+  /* hero landing glow */
+  filter:drop-shadow(0 0 8px rgba(0,200,83,.35))}
+#player.walk{filter:drop-shadow(0 4px 12px rgba(0,200,83,.4))}
+#player.jump-up{filter:drop-shadow(0 0 20px rgba(0,200,83,.6))}
+
+/* SVG hero */
+#hero-svg{width:64px;height:96px;overflow:visible}
+
+/* Cape - realistic fabric with physics */
+#cape-svg{transform-origin:26px 28px;animation:capeIdle .8s ease-in-out infinite alternate}
+@keyframes capeIdle{from{transform:rotate(-3deg) skewX(-2deg)}to{transform:rotate(2deg) skewX(3deg)}}
+#player.walk #cape-svg{animation:capeRun .2s ease-in-out infinite alternate}
+@keyframes capeRun{from{transform:rotate(-8deg) skewX(-5deg) scaleX(.92)}to{transform:rotate(5deg) skewX(8deg) scaleX(1.05)}}
+#player.jump-up #cape-svg{animation:capeFly .35s ease-in-out infinite alternate;transform:rotate(-30deg) skewX(-15deg)}
+@keyframes capeFly{from{transform:rotate(-30deg) skewX(-15deg) scaleX(1.1)}to{transform:rotate(-20deg) skewX(-10deg) scaleX(1.25)}}
+
+/* Leg animations */
+#leg-l{transform-origin:20px 78px;animation:none}
+#leg-r{transform-origin:40px 78px;animation:none}
+#player.walk #leg-l{animation:walkL .22s steps(2) infinite}
+#player.walk #leg-r{animation:walkR .22s steps(2) infinite}
+@keyframes walkL{0%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes walkR{0%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
+#player.jump-up #leg-l{transform:rotate(15deg)}
+#player.jump-up #leg-r{transform:rotate(-15deg)}
+
+/* head bob on walk */
+#head-grp{transform-origin:32px 18px}
+#player.walk #head-grp{animation:headBob .22s steps(2) infinite}
+@keyframes headBob{0%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+/* cape shimmer */
+#cape-overlay{animation:capeShimmer 2s linear infinite}
+@keyframes capeShimmer{0%{opacity:0.1}50%{opacity:0.3}100%{opacity:0.1}}
+
+/* foot dust */
+.dust{position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(60,180,60,.5),transparent);
+  animation:dustPop .5s ease-out forwards}
+@keyframes dustPop{0%{transform:scale(0);opacity:.9}100%{transform:scale(3);opacity:0}}
+.spark{position:absolute;border-radius:50%;width:5px;height:5px;pointer-events:none;
+  animation:sparkFly var(--sd,.5s) ease-out forwards}
+@keyframes sparkFly{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--sx),var(--sy));opacity:0}}
+
+/* ══════════════════════════════════
+   HUD
+══════════════════════════════════ */
+#hud{position:fixed;top:0;left:0;right:0;height:clamp(44px,7vh,56px);z-index:30;
+  background:linear-gradient(180deg,rgba(0,4,12,.95) 0%,rgba(0,4,12,.85) 100%);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(0,200,83,.2);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(8px,2vw,18px);gap:8px;
+  box-shadow:0 1px 20px rgba(0,200,83,.08)}
+/* HUD scan line */
+#hud::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,200,83,.6),transparent);
+  animation:hudScan 4s linear infinite}
+@keyframes hudScan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.hg{display:flex;align-items:center;gap:6px}
+.hlbl{font-family:'Orbitron',monospace;font-size:clamp(5px,.8vw,7px);
+  color:rgba(0,200,83,.45);letter-spacing:.12em;font-weight:700}
+.hval{font-family:'Orbitron',monospace;font-size:clamp(9px,1.3vw,12px);color:var(--gold);
+  font-weight:900;text-shadow:0 0 8px rgba(255,215,0,.5)}
+.hname{font-family:'Orbitron',monospace;font-size:clamp(11px,2vw,16px);
+  color:var(--g);font-weight:900;max-width:130px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;text-shadow:0 0 10px rgba(0,200,83,.5)}
+.hlvlpill{background:linear-gradient(135deg,rgba(0,200,83,.2),rgba(0,200,83,.05));
+  border:1px solid rgba(0,200,83,.4);padding:.2rem .6rem;border-radius:4px;
+  font-family:'Orbitron',monospace;font-size:clamp(5px,.8vw,7px);color:var(--g);
+  letter-spacing:.1em;font-weight:700}
+/* progress */
+#prog{position:fixed;top:56px;left:0;right:0;height:3px;background:rgba(255,255,255,.06);z-index:30}
+#pf{height:100%;background:linear-gradient(90deg,var(--g),var(--gold),var(--acc));
+  transition:width .3s;box-shadow:0 0 8px rgba(0,200,83,.6)}
+/* mini map */
+#mmap{position:fixed;top:63px;right:10px;z-index:29;
+  background:rgba(0,4,12,.9);border:1px solid rgba(0,200,83,.25);
+  border-radius:6px;padding:3px 8px;display:flex;align-items:center;gap:6px;
+  box-shadow:0 0 10px rgba(0,200,83,.1)}
+.mmlbl{font-family:'Orbitron',monospace;font-size:5px;color:rgba(0,200,83,.4);letter-spacing:.1em}
+.mmbar{width:88px;height:6px;background:rgba(255,255,255,.06);border-radius:3px;position:relative}
+.mmfill{height:100%;background:linear-gradient(90deg,var(--g),var(--gold));border-radius:3px;transition:width .3s;
+  box-shadow:0 0 4px rgba(0,200,83,.5)}
+.mmhero{position:absolute;top:-4px;font-size:13px;transform:translateX(-50%);transition:left .3s}
+
+/* mobile d-pad */
+#mctrl{position:fixed;bottom:16px;left:0;right:0;z-index:28;
+  display:flex;justify-content:space-between;padding:0 16px;pointer-events:none}
+.cgrp{display:flex;gap:8px;pointer-events:all}
+.cbtn{width:clamp(52px,12vw,66px);height:clamp(52px,12vw,66px);
+  background:radial-gradient(circle,rgba(0,200,83,.2),rgba(0,200,83,.05));
+  border:1px solid rgba(0,200,83,.4);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  transition:all .1s;font-family:'Orbitron',monospace;font-size:.75rem;color:rgba(0,200,83,.8);
+  box-shadow:0 4px 0 rgba(0,0,0,.6),0 0 12px rgba(0,200,83,.2)}
+.cbtn:active,.cbtn.pressed{background:radial-gradient(circle,rgba(0,200,83,.5),rgba(0,200,83,.15));
+  box-shadow:0 2px 0 rgba(0,0,0,.6),0 0 20px rgba(0,200,83,.5)}
+
+/* ══════════════════════════════════
+   QUESTION OVERLAY
+══════════════════════════════════ */
+#qov{display:none;position:fixed;inset:0;z-index:50;
+  background:rgba(0,4,12,.9);backdrop-filter:blur(20px);
+  align-items:flex-end;justify-content:center}
+#qov.show{display:flex}
+/* holographic scan line on overlay */
+#qov.show::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,200,83,.015) 0,rgba(0,200,83,.015) 1px,transparent 1px,transparent 4px);
+  pointer-events:none}
+.qcard{background:linear-gradient(180deg,rgba(0,8,24,.98) 0%,rgba(0,4,16,.99) 100%);
+  border:1px solid rgba(0,200,83,.4);border-top:2px solid var(--g);
+  border-radius:20px 20px 0 0;
+  padding:clamp(14px,3vh,28px) clamp(14px,3vw,26px) clamp(18px,4vh,34px);
+  width:100%;max-width:720px;animation:slideUp .4s cubic-bezier(.2,1,.3,1);
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 -20px 60px rgba(0,200,83,.12)}
+.qcard::-webkit-scrollbar{width:4px}
+.qcard::-webkit-scrollbar-thumb{background:rgba(0,200,83,.3);border-radius:2px}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.qtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qbadge{font-family:'Orbitron',monospace;font-size:clamp(6px,1vw,8px);
+  padding:5px 14px;border-radius:4px;color:#fff;font-weight:700;letter-spacing:.08em}
+.qph{font-family:'Orbitron',monospace;font-size:clamp(5px,.9vw,7px);
+  color:rgba(0,200,83,.4);letter-spacing:.08em}
+.qscene{background:rgba(0,200,83,.04);border-left:2px solid rgba(255,215,0,.5);
+  border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:14px;
+  font-size:clamp(11px,1.4vw,13px);color:rgba(255,255,255,.45);
+  font-style:italic;line-height:1.7;font-weight:600}
+.qtext{font-size:clamp(15px,2vw,19px);color:#fff;font-weight:700;line-height:1.55;margin-bottom:16px;
+  font-family:'Exo 2',sans-serif}
+.qchoices{display:grid;gap:9px}
+.qopt{padding:clamp(11px,1.6vh,15px) clamp(12px,2vw,18px);
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;color:rgba(255,255,255,.82);
+  font-size:clamp(13px,1.5vw,15px);font-family:'Exo 2',sans-serif;font-weight:600;
+  cursor:pointer;text-align:left;line-height:1.5;
+  transition:all .15s;display:flex;align-items:flex-start;gap:10px}
+.qopt:hover{border-color:var(--g);background:rgba(0,200,83,.06);transform:translateX(4px);
+  box-shadow:0 0 12px rgba(0,200,83,.1)}
+.qopt.sel{border-color:var(--gold)!important;background:rgba(255,215,0,.05)!important;
+  box-shadow:0 0 16px rgba(255,215,0,.15)!important}
+.qopt.locked{pointer-events:none}
+.oltr{font-family:'Orbitron',monospace;font-size:clamp(8px,1vw,10px);
+  color:var(--gold);flex-shrink:0;margin-top:1px;font-weight:900}
+.qsub{width:100%;padding:clamp(13px,2vh,16px);
+  background:linear-gradient(135deg,var(--g),var(--g3));
+  border:none;border-radius:8px;font-family:'Orbitron',monospace;
+  font-size:clamp(8px,1.3vw,10px);color:#000;cursor:pointer;
+  letter-spacing:.08em;margin-top:15px;font-weight:900;
+  transition:all .15s;box-shadow:0 5px 0 rgba(0,0,0,.5),0 0 20px rgba(0,200,83,.3)}
+.qsub:hover{box-shadow:0 5px 0 rgba(0,0,0,.5),0 0 30px rgba(0,200,83,.5);transform:translateY(-1px)}
+.qsub:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.qsub:disabled{opacity:.25;cursor:default;transform:none;box-shadow:none}
+
+/* survey bonus */
+.sywrap{display:none;margin-top:22px;padding-top:22px;border-top:1px solid rgba(0,200,83,.2)}
+.sytitle{font-family:'Orbitron',monospace;font-size:clamp(7px,1.1vw,9px);
+  color:var(--gold);text-align:center;margin-bottom:9px;letter-spacing:.1em;font-weight:700}
+.sybody{font-size:clamp(12px,1.5vw,14px);color:rgba(255,255,255,.75);
+  font-weight:600;text-align:center;line-height:1.65;margin-bottom:15px}
+.sybtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.sybtn{padding:12px 24px;border:none;border-radius:8px;
+  font-family:'Orbitron',monospace;font-size:clamp(7px,1.2vw,9px);
+  cursor:pointer;transition:all .15s;letter-spacing:.08em;font-weight:700}
+.sybtn:hover{transform:translateY(-2px)}
+.sy-y{background:linear-gradient(135deg,var(--g),var(--g3));color:#000;
+  box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 16px rgba(0,200,83,.3)}
+.sy-n{background:linear-gradient(135deg,var(--acc),#9b1a2e);color:#fff;
+  box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 12px rgba(255,61,113,.2)}
+.synote{padding:12px 16px;border-radius:8px;font-size:clamp(11px,1.3vw,13px);
+  line-height:1.65;display:none;text-align:center;font-weight:600}
+.synote.good{background:rgba(0,200,83,.08);border:1px solid rgba(0,200,83,.35);color:#80ffb0}
+.synote.bad{background:rgba(255,61,113,.06);border:1px solid rgba(255,61,113,.3);color:#ffb3c0}
+.sycont{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:8px;font-family:'Orbitron',monospace;font-size:clamp(7px,1.2vw,9px);
+  color:#000;cursor:pointer;margin-top:12px;display:none;
+  font-weight:900;letter-spacing:.08em;
+  box-shadow:0 5px 0 var(--gold3),0 0 20px rgba(255,215,0,.3)}
+.sycont:hover{box-shadow:0 5px 0 var(--gold3),0 0 30px rgba(255,215,0,.5)}
+
+/* ══════════════════════════════════
+   LEVEL BANNER
+══════════════════════════════════ */
+#lvb{display:none;position:fixed;inset:0;z-index:60;
+  background:rgba(0,4,12,.97);backdrop-filter:blur(16px);
+  align-items:center;justify-content:center;flex-direction:column;gap:.6rem}
+#lvb::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,200,83,.04) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,200,83,.04) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none}
+#lvb.show{display:flex}
+.lbhero{font-size:clamp(52px,8vw,80px);animation:lbH .6s cubic-bezier(.34,1.56,.64,1);
+  filter:drop-shadow(0 0 20px rgba(0,200,83,.7))}
+@keyframes lbH{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.lbworld{font-family:'Orbitron',monospace;font-size:.62rem;color:rgba(0,200,83,.45);
+  letter-spacing:.2em;font-weight:700}
+.lbname{font-family:'Orbitron',monospace;font-size:clamp(.9rem,3vw,1.6rem);line-height:1.35;
+  font-weight:900;background:linear-gradient(135deg,var(--g),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lbbar{width:220px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;
+  margin-top:.6rem;overflow:hidden}
+.lbfill{height:100%;background:linear-gradient(90deg,var(--g),var(--gold));
+  width:0;animation:lbF 2s ease forwards;box-shadow:0 0 8px rgba(0,200,83,.6)}
+@keyframes lbF{to{width:100%}}
+
+/* ══════════════════════════════════
+   VFX
+══════════════════════════════════ */
+.cburst{position:fixed;pointer-events:none;z-index:70;font-size:1.9rem;
+  animation:cFly var(--dur,.7s) ease-out forwards;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.8))}
+@keyframes cFly{0%{transform:translateY(0) scale(.5) rotate(0);opacity:1}
+  100%{transform:translateY(calc(-120px - var(--dy,0px))) scale(1.5) rotate(var(--rot,0deg));opacity:0}}
+.ptsf{position:fixed;pointer-events:none;z-index:70;
+  font-family:'Orbitron',monospace;font-size:.72rem;font-weight:900;
+  animation:ptsUp 1.1s ease forwards;white-space:nowrap;
+  text-shadow:0 0 12px currentColor}
+@keyframes ptsUp{0%{transform:translateY(0) scale(1.3);opacity:1}
+  100%{transform:translateY(-90px) scale(.8);opacity:0}}
+.conf{position:fixed;pointer-events:none;z-index:9000;top:-20px;
+  animation:cfall var(--cd) linear forwards}
+@keyframes cfall{0%{transform:translateY(0) rotate(0) scaleX(1);opacity:1}
+  50%{scaleX:2}100%{transform:translateY(110vh) rotate(var(--cr)) scaleX(.5);opacity:0}}
+.bigpop{position:fixed;z-index:70;font-family:'Orbitron',monospace;font-weight:900;
+  font-size:clamp(1.6rem,6vw,3rem);text-align:center;pointer-events:none;
+  animation:bPop .8s cubic-bezier(.34,1.56,.64,1) forwards;
+  letter-spacing:.08em;text-shadow:0 0 40px currentColor}
+@keyframes bPop{0%{transform:scale(0) rotate(-10deg);opacity:1}
+  60%{transform:scale(1.1) rotate(2deg);opacity:1}100%{transform:scale(1.4) rotate(0);opacity:0}}
+/* shockwave on block hit */
+.shockwave{position:fixed;pointer-events:none;z-index:69;border-radius:50%;
+  border:2px solid rgba(255,215,0,.6);animation:shockOut .5s ease-out forwards}
+@keyframes shockOut{from{transform:translate(-50%,-50%) scale(0);opacity:.8}to{transform:translate(-50%,-50%) scale(4);opacity:0}}
+
+/* ══════════════════════════════════
+   RESULTS
+══════════════════════════════════ */
+#sres{background:radial-gradient(ellipse at 50% 40%,#001520 0%,#000510 70%);
+  overflow-y:auto;padding:clamp(14px,3vh,28px) clamp(14px,3vw,22px)}
+.rwrap{max-width:620px;width:100%;display:flex;flex-direction:column;gap:.9rem;padding:3.5rem 0 2rem}
+.ccard{background:linear-gradient(160deg,#000814,#000c1e);border-radius:20px;
+  padding:2rem;position:relative;overflow:hidden;
+  box-shadow:0 0 100px rgba(0,200,83,.3);text-align:center}
+.ccard::before{content:'';position:absolute;inset:-2px;border-radius:22px;
+  background:linear-gradient(135deg,var(--g),var(--gold),var(--acc),var(--g));z-index:-1}
+.cshine{position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(transparent 60deg,rgba(0,200,83,.06) 90deg,transparent 120deg);
+  animation:cSpin 6s linear infinite;pointer-events:none}
+@keyframes cSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.cline{height:1px;background:linear-gradient(90deg,transparent,var(--g),var(--gold),var(--g),transparent);
+  margin:.7rem 0}
+.chero{font-size:clamp(50px,8vw,76px);display:block;margin:.4rem 0;
+  animation:bBob 2s ease-in-out infinite alternate;filter:drop-shadow(0 0 20px rgba(0,200,83,.8))}
+@keyframes bBob{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.08)}}
+
+/* ══════════════════════════════════
+   SCORECARD
+══════════════════════════════════ */
+#ssc{background:rgba(0,4,12,1);overflow-y:auto;z-index:55;
+  padding:clamp(12px,3vh,22px) clamp(12px,3vw,20px);
+  align-items:stretch;justify-content:flex-start}
+.scin{max-width:680px;width:100%;margin:0 auto}
+.pcard{background:rgba(0,8,20,.95);border:1px solid rgba(0,200,83,.2);border-radius:12px;padding:18px;margin-bottom:16px}
+.sstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:9px;margin-bottom:14px}
+.sbox{background:rgba(0,200,83,.04);border:1px solid rgba(0,200,83,.15);border-radius:8px;padding:12px;text-align:center}
+.sval{font-family:'Orbitron',monospace;font-size:clamp(12px,1.9vw,18px);color:var(--gold);
+  display:block;margin-bottom:4px;font-weight:900;text-shadow:0 0 8px rgba(255,215,0,.4)}
+.slbl{font-size:7px;color:rgba(0,200,83,.45);text-transform:uppercase;letter-spacing:.12em;
+  font-family:'Orbitron',monospace;font-weight:700}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px}
+.dcell{border-radius:7px;padding:8px 5px;text-align:center;font-size:7px;font-weight:700;
+  border:1px solid transparent;font-family:'Orbitron',monospace;letter-spacing:.05em}
+.dcell.done{background:rgba(0,200,83,.1);border-color:rgba(0,200,83,.35);color:#80ffb0}
+.dcell.miss{background:rgba(255,61,113,.05);border-color:rgba(255,61,113,.2);color:rgba(255,255,255,.25)}
+.dcell.lk{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.06);color:rgba(255,255,255,.15)}
+.dcell .dn{font-size:10px;display:block;margin-bottom:2px}
+.btnback{padding:12px 24px;background:rgba(0,200,83,.06);border:1px solid rgba(0,200,83,.25);
+  border-radius:8px;color:rgba(0,200,83,.8);font-size:12px;font-weight:700;cursor:pointer;
+  font-family:'Orbitron',monospace;margin-top:14px;width:100%;transition:all .15s;letter-spacing:.06em}
+.btnback:hover{background:rgba(0,200,83,.12);border-color:rgba(0,200,83,.5)}
+
+/* ══════════════════════════════════
+   DAY PICKER
+══════════════════════════════════ */
+#sdp{background:radial-gradient(ellipse at 50% 50%,#001520 0%,#000510 100%)}
+.dpcard{background:rgba(0,8,20,.96);border:1px solid rgba(0,200,83,.35);border-radius:18px;
+  padding:24px;max-width:min(540px,94vw);width:100%;text-align:center;
+  box-shadow:0 0 40px rgba(0,200,83,.1)}
+.dbgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(5px,1.2vw,10px);margin:14px 0}
+.dbtn{padding:13px 5px;background:rgba(0,200,83,.04);
+  border:1px solid rgba(0,200,83,.15);border-radius:8px;color:#fff;
+  font-family:'Orbitron',monospace;font-size:7px;cursor:pointer;
+  transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:4px;
+  letter-spacing:.06em}
+.dbtn:hover{background:rgba(0,200,83,.12);border-color:rgba(0,200,83,.45);transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,200,83,.2)}
+.dbtn.played{background:rgba(0,200,83,.1);border-color:rgba(0,200,83,.4)}
+.dnum{color:var(--gold);font-weight:900}
+.dpts{font-size:6px;color:rgba(0,200,83,.4);font-weight:700}
+.dbtn.played .dpts{color:rgba(0,200,83,.8)}
+
+/* ══════════════════════════════════
+   ADMIN
+══════════════════════════════════ */
+#sadl{background:rgba(0,4,12,1)}
+.alcrd{background:rgba(0,8,24,.97);border:1px solid rgba(255,61,113,.4);border-radius:14px;
+  padding:clamp(22px,5vh,40px) clamp(24px,5vw,36px);max-width:min(390px,92vw);width:100%;
+  text-align:center;box-shadow:0 0 40px rgba(255,61,113,.08)}
+#sadm{background:rgba(0,4,12,1);overflow-y:auto;padding:clamp(12px,3vh,22px) clamp(12px,3vw,18px);
+  align-items:stretch;justify-content:flex-start}
+.ain{max-width:960px;width:100%;margin:0 auto}
+.atitle{font-family:'Orbitron',monospace;font-size:clamp(10px,1.7vw,14px);color:var(--g);
+  margin-bottom:4px;font-weight:900;letter-spacing:.08em}
+.asub{font-size:11px;color:rgba(0,200,83,.3);margin-bottom:18px;font-family:'Orbitron',monospace;letter-spacing:.06em}
+.atb{display:flex;gap:9px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.btndl{padding:9px 16px;background:linear-gradient(135deg,var(--g),var(--g3));border:none;border-radius:6px;color:#000;font-weight:900;font-size:11px;cursor:pointer;font-family:'Orbitron',monospace;letter-spacing:.06em}
+.btndl:hover{box-shadow:0 0 16px rgba(0,200,83,.4)}
+.btnrf{padding:9px 13px;background:rgba(0,200,83,.06);border:1px solid rgba(0,200,83,.2);border-radius:6px;color:rgba(0,200,83,.7);font-weight:700;font-size:11px;cursor:pointer;font-family:'Orbitron',monospace}
+.fsrch{padding:9px 13px;background:rgba(0,200,83,.04);border:1px solid rgba(0,200,83,.15);border-radius:6px;color:#fff;font-size:12px;font-family:'Exo 2',sans-serif;font-weight:600;outline:none;flex:1;min-width:110px}
+.fsrch:focus{border-color:rgba(0,200,83,.5);box-shadow:0 0 8px rgba(0,200,83,.1)}
+.twrap{overflow-x:auto;border-radius:10px;border:1px solid rgba(0,200,83,.15);max-height:60vh;overflow-y:auto}
+/* Admin table rows — auto-column grid based on content */
+.trow{display:grid;grid-template-columns:44px 150px 90px 80px 64px 90px repeat(20,110px);min-width:max-content;border-bottom:1px solid rgba(255,255,255,.05)}
+.trow:hover{background:rgba(0,200,83,.04)}
+.thdr{background:rgba(0,200,83,.08);position:sticky;top:0;z-index:2;border-bottom:2px solid rgba(0,200,83,.25)}
+.tcell{padding:8px 10px;font-family:Orbitron,monospace;font-size:8px;letter-spacing:.04em;
+  color:rgba(255,255,255,.75);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  border-right:1px solid rgba(255,255,255,.04);display:flex;align-items:center}
+.thdr .tcell{color:var(--g);font-weight:900;font-size:7px;letter-spacing:.08em}
+.trow:nth-child(2) .tcell:first-child{color:var(--gold)}
+.trow:nth-child(3) .tcell:first-child{color:#c0c0c0}
+.trow:nth-child(4) .tcell:first-child{color:#cd7f32}
+.atbl{width:100%;border-collapse:collapse;font-size:clamp(9px,1.2vw,11px);font-family:'Exo 2',sans-serif}
+.atbl th{background:rgba(0,200,83,.08);color:rgba(0,200,83,.55);padding:9px 11px;text-align:left;font-weight:700;text-transform:uppercase;font-size:8px;letter-spacing:.1em;white-space:nowrap;position:sticky;top:0;font-family:'Orbitron',monospace}
+.atbl td{padding:9px 11px;border-top:1px solid rgba(255,255,255,.03);color:rgba(255,255,255,.75);white-space:nowrap}
+.atbl tr:hover td{background:rgba(0,200,83,.03)}
+.be{background:rgba(0,200,83,.12);color:#80ffb0;padding:3px 8px;border-radius:4px;font-size:8px;font-weight:700;font-family:'Orbitron',monospace}
+.bn{background:rgba(255,61,113,.1);color:#ffb3c0;padding:3px 8px;border-radius:4px;font-size:8px;font-weight:700;font-family:'Orbitron',monospace}
+.aempty{text-align:center;padding:40px;color:rgba(0,200,83,.25);font-size:13px;font-family:'Orbitron',monospace}
+
+/* ── COLLECTIBLE GEMS ── */
+.gem{position:absolute;width:34px;height:34px;z-index:4;cursor:none;
+  animation:gemFloat var(--gf,2.2s) ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 8px var(--gc,#FFD700));transition:opacity .3s}
+@keyframes gemFloat{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-12px) rotate(8deg)}}
+.gem.collected{animation:gemCollect .4s ease-out forwards}
+@keyframes gemCollect{0%{transform:scale(1);opacity:1}100%{transform:scale(2.5) translateY(-40px);opacity:0}}
+.gem-inner{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.25);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.25)}
+.gem-lbl{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  font-family:'Orbitron',monospace;font-size:6px;color:rgba(255,255,255,.55);
+  white-space:nowrap;letter-spacing:.06em;font-weight:700;pointer-events:none}
+
+/* gem collect popup */
+.gem-pop{position:fixed;pointer-events:none;z-index:75;font-size:1.5rem;
+  animation:gpop .8s ease-out forwards}
+@keyframes gpop{0%{transform:translateY(0) scale(.5);opacity:1}100%{transform:translateY(-70px) scale(1.5);opacity:0}}
+
+/* ── POWER MOVE AURAS ── */
+/* dash trail */
+.dash-trail{position:fixed;pointer-events:none;z-index:19;
+  animation:trailFade .4s ease-out forwards}
+@keyframes trailFade{0%{opacity:.7}100%{opacity:0;transform:scaleX(.3)}}
+
+/* jump afterimage */
+.jump-ghost{position:fixed;pointer-events:none;z-index:19;opacity:.25;
+  animation:ghostFade .5s ease-out forwards}
+@keyframes ghostFade{0%{opacity:.25}100%{opacity:0;transform:translateY(20px)}}
+
+/* hero idle power pulse */
+#player::before{content:'';position:fixed;width:70px;height:100px;
+  border-radius:50%;background:radial-gradient(ellipse,rgba(0,200,83,.08) 0%,transparent 70%);
+  left:50%;bottom:114px;transform:translateX(calc(-50% - 32px));
+  animation:heroPulse 2s ease-in-out infinite;pointer-events:none;z-index:18}
+@keyframes heroPulse{0%,100%{transform:translateX(calc(-50% - 32px)) scale(1);opacity:.6}
+  50%{transform:translateX(calc(-50% - 32px)) scale(1.3);opacity:.9}}
+
+/* hero speed lines while running */
+.speedline{position:fixed;pointer-events:none;z-index:17;height:2px;
+  background:linear-gradient(90deg,rgba(0,200,83,.5),transparent);
+  animation:speedFade .25s ease-out forwards;border-radius:1px}
+@keyframes speedFade{0%{opacity:.7;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.2)}}
+
+/* mobile controls — bigger, better positioned */
+#mctrl{position:fixed;bottom:clamp(10px,2vh,20px);left:0;right:0;z-index:28;
+  display:flex;justify-content:space-between;padding:0 clamp(10px,3vw,20px);pointer-events:none}
+.cgrp{display:flex;gap:clamp(6px,1.5vw,12px);pointer-events:all}
+.cbtn{width:clamp(56px,14vw,72px);height:clamp(56px,14vw,72px);
+  background:radial-gradient(circle,rgba(0,200,83,.25),rgba(0,200,83,.06));
+  border:2px solid rgba(0,200,83,.5);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;user-select:none;-webkit-user-select:none;
+  transition:all .1s;font-family:'Orbitron',monospace;font-size:.85rem;color:rgba(0,200,83,.85);
+  box-shadow:0 4px 0 rgba(0,0,0,.6),0 0 16px rgba(0,200,83,.25),
+             inset 0 1px 0 rgba(255,255,255,.1)}
+.cbtn:active,.cbtn.pressed{background:radial-gradient(circle,rgba(0,200,83,.6),rgba(0,200,83,.2));
+  box-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px rgba(0,200,83,.6);transform:scale(.95)}
+
+/* HUD mobile responsive */
+#hud{padding:0 clamp(8px,2.5vw,18px);flex-wrap:nowrap;gap:clamp(4px,1.5vw,10px)}
+.hname{font-size:clamp(10px,2vw,16px);max-width:clamp(70px,15vw,130px)}
+.hlvlpill{font-size:clamp(5px,.85vw,7px);padding:.18rem clamp(4px,1vw,7px)}
+#gem-hud{gap:2px;max-width:clamp(40px,12vw,100px);flex-wrap:wrap}
+
+/* question overlay mobile */
+.qcard{padding:clamp(12px,2vh,24px) clamp(12px,3vw,22px) clamp(16px,3vh,30px)}
+.qopt{padding:clamp(9px,1.4vh,13px) clamp(10px,1.8vw,16px);font-size:clamp(12px,1.6vw,14px)}
+.qtext{font-size:clamp(13px,1.9vw,17px)}
+
+/* day picker mobile */
+.dbgrid{grid-template-columns:repeat(5,1fr);gap:clamp(5px,1.5vw,9px)}
+.dbtn{padding:clamp(8px,1.5vw,13px) 3px;font-size:clamp(6px,1vw,8px)}
+
+/* results mobile */
+.rwrap{padding:clamp(52px,8vh,3.5rem) 0 2rem}
+
+/* blocked overlay */
+@keyframes cardIn{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+#blocked-overlay button:hover{opacity:.85;transform:translateY(-2px)}
+#blocked-overlay button:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+
+<canvas id="starCvs" style="position:fixed;inset:0;z-index:0;pointer-events:none"></canvas>
+
+<!-- WELCOME -->
+<div class="screen active" id="sw">
+  <div class="wcard">
+    <!-- inline SVG hero on welcome screen, bigger version -->
+    <div style="display:flex;justify-content:center;margin-bottom:14px">
+      <svg width="80" height="120" viewBox="0 0 80 120" style="filter:drop-shadow(0 0 24px rgba(0,200,83,.7));animation:heroFloat 2.5s ease-in-out infinite" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sg1" cx="40%" cy="30%"><stop offset="0%" stop-color="#fce0c0"/><stop offset="100%" stop-color="#d4956a"/></radialGradient>
+          <radialGradient id="sg2" cx="30%" cy="20%"><stop offset="0%" stop-color="#00e676"/><stop offset="50%" stop-color="#00a651"/><stop offset="100%" stop-color="#004d25"/></radialGradient>
+          <radialGradient id="sg3" cx="30%" cy="20%"><stop offset="0%" stop-color="#00c853"/><stop offset="100%" stop-color="#003d1a"/></radialGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <linearGradient id="capeG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e676"/><stop offset="40%" stop-color="#00a651"/><stop offset="100%" stop-color="#003d1a"/></linearGradient>
+          <linearGradient id="hairG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2a1a0a"/><stop offset="100%" stop-color="#0d0806"/></linearGradient>
+          <linearGradient id="maskG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#0d0d0d"/></linearGradient>
+          <linearGradient id="eyeG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00e676"/><stop offset="100%" stop-color="#007a3d"/></linearGradient>
+          <linearGradient id="emblemG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE566"/><stop offset="100%" stop-color="#FFA500"/></linearGradient>
+          <linearGradient id="skirtG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00c853"/><stop offset="100%" stop-color="#004d25"/></linearGradient>
+          <linearGradient id="bootG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#181828"/><stop offset="100%" stop-color="#080810"/></linearGradient>
+          <linearGradient id="bootaccG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00c853"/><stop offset="100%" stop-color="#007a3d"/></linearGradient>
+        </defs>
+        <!-- CAPE — flowing behind, wider for girl hero -->
+        <path d="M32,34 Q6,44 4,90 Q12,86 18,94 Q26,78 34,72 Z" fill="url(#capeG)" opacity=".95"/>
+        <path d="M31,36 Q12,48 10,84" stroke="rgba(255,255,255,.28)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M28,40 Q14,55 12,76" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <!-- PONYTAIL flowing right -->
+        <path d="M54,12 Q68,8 72,18 Q74,28 66,34 Q62,36 56,30 Q64,28 64,20 Q62,14 54,14 Z" fill="url(#hairG)"/>
+        <path d="M62,30 Q70,38 68,48 Q66,54 62,50" stroke="#2a1a0a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- BODY / SUIT — slightly narrower waist -->
+        <path d="M22,42 Q20,55 22,68 L46,68 Q48,55 46,42 Z" fill="url(#sg2)" rx="5"/>
+        <!-- suit shine -->
+        <path d="M24,42 Q34,39 44,42" stroke="rgba(255,255,255,.28)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- SKIRT — A-line over legs -->
+        <path d="M18,64 Q16,80 14,92 Q22,88 28,90 Q34,72 40,72 Q46,72 52,90 Q58,88 66,92 Q64,80 62,64 Z" fill="url(#skirtG)" opacity=".92"/>
+        <path d="M18,64 Q34,70 62,64" stroke="rgba(255,255,255,.18)" stroke-width="1" fill="none"/>
+        <!-- BELT -->
+        <rect x="20" y="62" width="40" height="7" rx="3" fill="rgba(0,0,0,.5)"/>
+        <rect x="33" y="61" width="14" height="10" rx="2.5" fill="url(#emblemG)"/>
+        <text x="40" y="68" text-anchor="middle" font-family="Arial" font-weight="900" font-size="4.5" fill="#4a2000">BCG</text>
+        <!-- CHEST EMBLEM — star shape for supergirl -->
+        <path d="M40,48 L42,53 L47,53 L43,56 L45,61 L40,58 L35,61 L37,56 L33,53 L38,53 Z" fill="url(#emblemG)" opacity=".9"/>
+        <path d="M40,50 L41.5,53.5 L45,53.5 L42.5,55.5 L43.5,59 L40,57 L36.5,59 L37.5,55.5 L35,53.5 L38.5,53.5 Z" fill="url(#sg2)" opacity=".8"/>
+        <!-- COLLAR / NECK -->
+        <rect x="35" y="36" width="10" height="8" rx="3" fill="url(#sg1)"/>
+        <!-- HEAD — rounder, softer shape -->
+        <ellipse cx="40" cy="21" rx="15" ry="17" fill="url(#sg1)"/>
+        <!-- ears -->
+        <path d="M25,19 Q21,21 22,25 Q24,27 26,25" fill="url(#sg1)"/>
+        <path d="M55,19 Q59,21 58,25 Q56,27 54,25" fill="url(#sg1)"/>
+        <!-- HAIR — long, flowing, dark -->
+        <path d="M25,9 Q28,3 40,4 Q52,3 56,8 Q58,12 56,14 Q52,10 48,9 Q44,7 40,8 Q36,7 32,9 Q28,11 26,14 Q24,12 25,9 Z" fill="url(#hairG)"/>
+        <!-- long hair sides flowing down -->
+        <path d="M26,14 Q20,22 20,36 Q22,40 24,38 Q22,28 26,18 Z" fill="url(#hairG)"/>
+        <path d="M54,14 Q60,22 60,36 Q58,40 56,38 Q58,28 54,18 Z" fill="url(#hairG)"/>
+        <!-- MASK — cat-eye style, more feminine -->
+        <path d="M22,18 Q25,13 29,14 Q33,12 35,15 L35,20 Q32,22 28,21 Q24,22 22,18 Z" fill="url(#maskG)" opacity=".92"/>
+        <path d="M45,15 L48,14 Q52,13 54,17 L54,20 Q52,22 48,21 Q45,22 45,20 Z" fill="url(#maskG)" opacity=".92"/>
+        <rect x="35" y="15" width="10" height="5" fill="url(#maskG)" opacity=".92"/>
+        <!-- cat-eye flick -->
+        <path d="M22,18 L19,15" stroke="#0d0d0d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M54,17 L57,14" stroke="#0d0d0d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- GLOWING EYES -->
+        <ellipse cx="28" cy="17" rx="3.5" ry="2.5" fill="url(#eyeG)" filter="url(#glow)"/>
+        <ellipse cx="28" cy="17" rx="2" ry="1.5" fill="#ccffe8" opacity=".95"/>
+        <ellipse cx="49" cy="17" rx="3.5" ry="2.5" fill="url(#eyeG)" filter="url(#glow)"/>
+        <ellipse cx="49" cy="17" rx="2" ry="1.5" fill="#ccffe8" opacity=".95"/>
+        <circle cx="29" cy="16" r=".7" fill="#fff" opacity=".8"/>
+        <circle cx="50" cy="16" r=".7" fill="#fff" opacity=".8"/>
+        <!-- NOSE — small, delicate -->
+        <path d="M38,24 Q40,26 42,24" stroke="rgba(0,0,0,.15)" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <!-- SMILE -->
+        <path d="M36,28 Q40,31 44,28" stroke="rgba(0,0,0,.2)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <!-- ARMS -->
+        <path d="M22,44 Q13,50 11,60 Q13,62 16,60 Q18,52 24,48 Z" fill="url(#sg3)"/>
+        <path d="M11,60 Q9,66 11,68 Q15,67 17,62 Z" fill="url(#sg2)"/>
+        <path d="M46,44 Q66,50 68,60 Q66,62 63,60 Q61,52 54,48 Z" fill="url(#sg3)"/>
+        <path d="M68,60 Q70,66 68,68 Q64,67 62,62 Z" fill="url(#sg2)"/>
+        <!-- BOOTS — knee-high -->
+        <path d="M22,88 Q20,96 20,104 Q24,108 30,107 Q32,100 30,90 Z" fill="url(#bootG)"/>
+        <path d="M16,102 Q16,110 22,112 Q28,114 34,111 Q32,106 26,107 Z" fill="url(#bootG)"/>
+        <path d="M16,102 Q20,100 28,102" stroke="url(#bootaccG)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M58,88 Q60,96 60,104 Q56,108 50,107 Q48,100 50,90 Z" fill="url(#bootG)"/>
+        <path d="M64,102 Q64,110 58,112 Q52,114 46,111 Q48,106 54,107 Z" fill="url(#bootG)"/>
+        <path d="M64,102 Q60,100 52,102" stroke="url(#bootaccG)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- aura glow -->
+        <ellipse cx="40" cy="110" rx="24" ry="6" fill="rgba(0,200,83,.15)" filter="url(#glow)"/>
+      </svg>
+    </div>
+    <style>@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}</style>
+    <div class="glogo ob">OFFICE<br>QUEST</div>
+    <div class="gtag ob">BCG GSD HUB · GRE SURVEY 2026</div>
+    <div class="wpills">
+      <div class="wp">🏢 OFFICE XP</div><div class="wp">🌡️ ENVIRONMENT</div>
+      <div class="wp">🤝 CULTURE</div><div class="wp">⚡ IN-OFFICE</div><div class="wp">♻️ SUSTAIN</div>
+    </div>
+    <div style="font-size:.55rem;color:rgba(0,200,83,.4);text-align:left;margin-bottom:.28rem;font-family:'Orbitron',monospace;letter-spacing:.1em">YOUR HERO NAME</div>
+    <input class="fi" id="p-name" type="text" placeholder="e.g. PriyaSharma or AmitKumar1…" autocomplete="name"/>
+    <div style="font-size:.6rem;color:rgba(255,255,255,.38);line-height:1.65;margin-bottom:.5rem;margin-top:.2rem;padding:8px 12px;background:rgba(0,200,83,.05);border-radius:8px;border-left:2px solid rgba(0,200,83,.3)">
+      🦸‍♀️ <strong style="color:rgba(255,255,255,.6)">Common name? No problem!</strong> Add your <strong style="color:var(--gold)">designated ID number</strong> at the end so we know exactly which superhuman you are —<br>
+      <span style="color:var(--gold)">AmitKumar007, PriyaSharma42</span> — your ID, your glory! 🎯
+    </div>
+    <div style="display:flex;gap:.5rem;flex-direction:column;margin-top:.4rem">
+      <button class="btn btn-g" onclick="handleStart()">▶ START MISSION</button>
+    </div>
+    <div class="admlink" onclick="showAdmLogin()">⬡ ADMIN ACCESS</div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div class="screen" id="sht">
+  <div class="htcard">
+    <div style="text-align:center;margin-bottom:.6rem;font-size:clamp(1.4rem,3.5vw,2.2rem);filter:drop-shadow(0 0 16px rgba(0,200,83,.7))">🦸‍♀️</div>
+    <div class="ob" style="font-size:.72rem;text-align:center;color:var(--g);margin-bottom:.9rem;letter-spacing:.12em;font-weight:900">MISSION BRIEFING</div>
+    <div class="rule"><div class="ri">🕹️</div><div><strong>Arrow keys / WASD</strong> to run. <strong>Space / ↑</strong> to jump. On mobile, use the on-screen D-pad!</div></div>
+    <div class="rule"><div class="ri">❓</div><div>Run into the <strong>glowing ? blocks</strong> to smash them open — each one hides a GRE survey question!</div></div>
+    <div class="rule"><div class="ri">💡</div><div>Pick your best answer and lock it in. <strong>No answers revealed in-game</strong> — admin announces daily winners.</div></div>
+    <div class="rule"><div class="ri">📋</div><div>Fill the <strong>GRE Survey</strong> to be prize-eligible. Confirm your survey status at each level's bonus question.</div></div>
+    <div class="brow">
+      <button class="btn btn-g" onclick="startGame()">FLY INTO ACTION →</button>
+      <button class="btn btn-r" onclick="showSc('sw')">◀ ABORT</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="sg">
+  <div id="hud">
+    <div class="hg"><span class="hname" id="hname">YOU</span></div>
+    <div class="hg"><span class="hlvlpill ob" id="hlvl">M1 🏢</span></div>
+    <div class="hg" id="gem-hud" style="gap:4px;align-items:center"></div>
+    <button id="mute-btn" onclick="const m=SFX.toggleMute();this.textContent=m?'🔇':'🔊';this.title=m?'Unmute':'Mute'"
+      style="background:none;border:none;cursor:pointer;font-size:clamp(14px,2vw,18px);
+        padding:2px 4px;opacity:.6;transition:opacity .2s;line-height:1"
+      title="Mute">🔊</button>
+    <div class="hg" style="cursor:pointer" onclick="openScore()"><span class="hlbl" style="color:var(--g);border:1px solid rgba(0,200,83,.3);padding:3px 8px;border-radius:4px;letter-spacing:.08em;font-size:clamp(5px,.7vw,7px)">CARD</span></div>
+  </div>
+  <div id="mmap">
+    <span class="mmlbl">MINIMAP</span>
+    <div class="mmbar" id="mmbar">
+      <div class="mmfill" id="mmf" style="width:0%"></div>
+      <div class="mmhero" id="mmh" style="left:0%">🦸‍♀️</div>
+    </div>
+  </div>
+  <div id="mctrl">
+    <div class="cgrp"><div class="cbtn" id="bl">◀</div><div class="cbtn" id="br">▶</div></div>
+    <div class="cgrp"><div class="cbtn" id="bj">▲</div></div>
+  </div>
+  <div id="gwrap">
+    <div id="sky">
+      <div class="nebula" style="width:400px;height:200px;background:rgba(0,100,40,.6);left:15%;top:10%"></div>
+      <div class="nebula" style="width:300px;height:300px;background:rgba(0,40,80,.5);left:55%;top:5%"></div>
+      <div class="nebula" style="width:250px;height:150px;background:rgba(80,0,80,.25);left:75%;top:20%"></div>
+    </div>
+    <canvas id="starCvs2" style="position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.8"></canvas>
+    <div id="world"></div>
+    <div id="gnd">
+      <div id="gnd-grass"></div>
+      <div id="gnd-soil"></div>
+      <div id="gnd-bricks"></div>
+      <div id="gnd-root"></div>
+    </div>
+    <!-- SUPER HUMAN PLAYER -->
+    <div id="player">
+      <svg id="hero-svg" width="64" height="96" viewBox="0 0 64 96" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="skinG" cx="40%" cy="30%"><stop offset="0%" stop-color="#fce0c0"/><stop offset="100%" stop-color="#d4956a"/></radialGradient>
+          <radialGradient id="suitG" cx="30%" cy="20%"><stop offset="0%" stop-color="#00e676"/><stop offset="50%" stop-color="#00a651"/><stop offset="100%" stop-color="#004d25"/></radialGradient>
+          <radialGradient id="suitG2" cx="30%" cy="20%"><stop offset="0%" stop-color="#00c853"/><stop offset="100%" stop-color="#003d1a"/></radialGradient>
+          <linearGradient id="cG" x1="0%" y1="0%" x2="110%" y2="100%"><stop offset="0%" stop-color="#00e676"/><stop offset="35%" stop-color="#00a651"/><stop offset="100%" stop-color="#002d12"/></linearGradient>
+          <linearGradient id="hairG2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2a1a0a"/><stop offset="100%" stop-color="#0d0806"/></linearGradient>
+          <linearGradient id="maskLG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a1a1a"/><stop offset="100%" stop-color="#0a0a0a"/></linearGradient>
+          <linearGradient id="eyLG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00ff88"/><stop offset="100%" stop-color="#00a651"/></linearGradient>
+          <linearGradient id="emblG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE566"/><stop offset="100%" stop-color="#FFA500"/></linearGradient>
+          <linearGradient id="skirtG2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00c853"/><stop offset="100%" stop-color="#004d25"/></linearGradient>
+          <linearGradient id="boolG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#181828"/><stop offset="100%" stop-color="#080810"/></linearGradient>
+          <linearGradient id="baccG" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00c853"/><stop offset="100%" stop-color="#006b30"/></linearGradient>
+          <filter id="glow2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="glow3" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- CAPE flowing left behind body -->
+        <g id="cape-svg">
+          <path d="M22,26 Q2,36 0,76 Q6,72 12,80 Q18,66 24,62 Z" fill="url(#cG)" opacity=".96"/>
+          <path id="cape-overlay" d="M21,28 Q8,40 6,72" stroke="rgba(255,255,255,.3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M18,32 Q10,48 8,66" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- PONYTAIL swept right -->
+        <path d="M44,6 Q56,2 58,12 Q60,20 52,26 Q48,28 44,24 Q52,22 52,14 Q50,8 44,8 Z" fill="url(#hairG2)"/>
+        <path d="M50,24 Q58,32 56,42 Q54,48 50,44" stroke="#2a1a0a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- BODY / SUIT — tapered waist -->
+        <path d="M18,38 Q16,50 18,64 L46,64 Q48,50 46,38 Z" fill="url(#suitG)"/>
+        <path d="M20,38 Q32,35 44,38" stroke="rgba(255,255,255,.28)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- SKIRT — A-line flare -->
+        <path d="M14,60 Q12,74 10,86 Q18,82 24,85 Q30,70 32,68 Q34,70 40,85 Q46,82 54,86 Q52,74 50,60 Z" fill="url(#skirtG2)" opacity=".93"/>
+        <path d="M14,60 Q32,66 50,60" stroke="rgba(255,255,255,.2)" stroke-width="1" fill="none"/>
+        <!-- BELT -->
+        <rect x="16" y="58" width="32" height="7" rx="3" fill="rgba(0,0,0,.55)"/>
+        <rect x="25" y="57" width="14" height="10" rx="2.5" fill="url(#emblG)"/>
+        <text x="32" y="64.5" text-anchor="middle" font-family="Arial" font-weight="900" font-size="4" fill="#3a1800">BCG</text>
+        <!-- CHEST STAR emblem -->
+        <path d="M32,44 L33.5,48.5 L38,48.5 L34.5,51 L36,55.5 L32,53 L28,55.5 L29.5,51 L26,48.5 L30.5,48.5 Z" fill="url(#emblG)" opacity=".92"/>
+        <path d="M32,45.5 L33,48.5 L36,48.5 L33.8,50 L34.7,53 L32,51.5 L29.3,53 L30.2,50 L28,48.5 L31,48.5 Z" fill="url(#suitG)" opacity=".85"/>
+        <!-- NECK -->
+        <rect x="28" y="32" width="8" height="8" rx="3" fill="url(#skinG)"/>
+        <!-- SHOULDER CAPS — rounded, feminine -->
+        <ellipse cx="16" cy="40" rx="5" ry="4" fill="url(#suitG2)" opacity=".9"/>
+        <ellipse cx="48" cy="40" rx="5" ry="4" fill="url(#suitG2)" opacity=".9"/>
+        <!-- HEAD — slightly rounder -->
+        <ellipse cx="32" cy="19" rx="13" ry="15" fill="url(#skinG)"/>
+        <path d="M19,17 Q15,19 16,23 Q18,25 20,23" fill="url(#skinG)"/>
+        <path d="M45,17 Q49,19 48,23 Q46,25 44,23" fill="url(#skinG)"/>
+        <!-- HAIR top -->
+        <path d="M19,8 Q22,2 32,3 Q42,2 46,7 Q48,11 46,13 Q42,9 38,8 Q35,7 32,7 Q29,7 26,8 Q22,10 20,13 Q18,11 19,8 Z" fill="url(#hairG2)"/>
+        <!-- hair sides -->
+        <path d="M20,13 Q16,20 16,32 Q18,36 20,34 Q18,26 20,18 Z" fill="url(#hairG2)"/>
+        <path d="M44,13 Q48,20 48,32 Q46,36 44,34 Q46,26 44,18 Z" fill="url(#hairG2)"/>
+        <!-- MASK — cat-eye -->
+        <path d="M18,15 Q21,10 25,11 Q28,9 30,12 L30,17 Q27,19 24,18 Q20,19 18,15 Z" fill="url(#maskLG)" opacity=".92"/>
+        <path d="M34,12 L37,11 Q40,10 42,13 L42,17 Q40,19 37,18 Q34,19 34,17 Z" fill="url(#maskLG)" opacity=".92"/>
+        <rect x="30" y="12" width="4" height="5" fill="url(#maskLG)" opacity=".92"/>
+        <path d="M18,15 L15,12" stroke="#0d0d0d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M42,13 L45,10" stroke="#0d0d0d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- GLOWING EYES -->
+        <ellipse cx="24" cy="14" rx="3" ry="2.2" fill="url(#eyLG)" filter="url(#glow2)"/>
+        <ellipse cx="24" cy="14" rx="1.8" ry="1.4" fill="#ccffe8" opacity=".95"/>
+        <ellipse cx="38" cy="14" rx="3" ry="2.2" fill="url(#eyLG)" filter="url(#glow2)"/>
+        <ellipse cx="38" cy="14" rx="1.8" ry="1.4" fill="#ccffe8" opacity=".95"/>
+        <circle cx="25" cy="13" r=".6" fill="#fff" opacity=".8"/>
+        <circle cx="39" cy="13" r=".6" fill="#fff" opacity=".8"/>
+        <!-- NOSE / SMILE -->
+        <path d="M30,22 Q32,24 34,22" stroke="rgba(0,0,0,.15)" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M28,26 Q32,28.5 36,26" stroke="rgba(0,0,0,.2)" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <!-- ARMS -->
+        <g id="arm-r">
+          <path d="M18,40 Q10,46 8,56 Q10,58 13,56 Q15,48 20,44 Z" fill="url(#suitG2)"/>
+          <path d="M8,56 Q6,62 8,65 Q12,63 14,58 Z" fill="url(#suitG)"/>
+          <line x1="7" y1="58" x2="12" y2="56" stroke="rgba(0,200,83,.6)" stroke-width="1.2"/>
+        </g>
+        <g id="arm-l">
+          <path d="M46,40 Q54,46 56,56 Q54,58 51,56 Q49,48 44,44 Z" fill="url(#suitG2)"/>
+          <path d="M56,56 Q58,62 56,65 Q52,63 50,58 Z" fill="url(#suitG)"/>
+          <line x1="57" y1="58" x2="52" y2="56" stroke="rgba(0,200,83,.6)" stroke-width="1.2"/>
+        </g>
+        <!-- LEGS under skirt -->
+        <g id="leg-l">
+          <path d="M22,82 Q20,88 18,94 Q20,96 24,94 Q26,88 26,82 Z" fill="url(#suitG2)"/>
+          <path d="M16,91 Q14,97 18,99 Q24,101 28,98 Q28,93 24,92 Z" fill="url(#boolG)"/>
+          <path d="M12,95 Q15,98 22,98" stroke="url(#baccG)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="leg-r">
+          <path d="M42,82 Q44,88 46,94 Q44,96 40,94 Q38,88 38,82 Z" fill="url(#suitG2)"/>
+          <path d="M48,91 Q50,97 46,99 Q40,101 36,98 Q36,93 40,92 Z" fill="url(#boolG)"/>
+          <path d="M52,95 Q49,98 42,98" stroke="url(#baccG)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- hero aura glow -->
+        <ellipse cx="32" cy="94" rx="20" ry="5" fill="rgba(0,200,83,.14)" filter="url(#glow3)"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTION OVERLAY -->
+<div id="qov">
+  <div class="qcard">
+    <div class="qtop">
+      <div class="qbadge ob" id="qbadge">LEVEL 1</div>
+      <div class="qph ob">🎯 CHOOSE WISELY, HERO</div>
+    </div>
+    <div class="qscene" id="qscene"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="qchoices" id="qchoices"></div>
+    <div class="sywrap" id="sywrap">
+      <div class="sytitle">📋 INTEL CHECK — SURVEY STATUS</div>
+      <div class="sybody">Agent, confirm — did you fill the <a href="#" id="sylink" target="_blank" style="color:var(--gold)">📊 GRE Survey</a>?</div>
+      <div class="sybtns">
+        <button class="sybtn sy-y" onclick="syYes()">✅ CONFIRMED</button>
+        <button class="sybtn sy-n" onclick="syNo()">❌ NOT YET</button>
+      </div>
+      <div class="synote good" id="sy-g">🎉 Outstanding! You're prize-eligible. Your mission intel directly shapes HQ (your office)!</div>
+      <div class="synote bad" id="sy-b">Noted, but prize ineligible without survey completion. <a href="#" id="sylink2" target="_blank" style="color:var(--gold)">Fill the GRE Survey here</a> — takes just minutes, Agent. 🙏</div>
+      <button class="sycont ob" id="sycont" onclick="submitFinal()">🚀 TRANSMIT ANSWER</button>
+    </div>
+    <button class="qsub ob" id="qsub" onclick="lockAns()" disabled>🚀 LOCK IN ANSWER</button>
+  </div>
+</div>
+
+<!-- LEVEL BANNER -->
+<div id="lvb">
+  <div class="lbhero" id="lbhero">🦸‍♀️</div>
+  <div class="lbworld ob" id="lbworld">MISSION 1 / 10</div>
+  <div class="lbname ob" id="lbname">OFFICE EXPERIENCE</div>
+  <div class="lbbar"><div class="lbfill"></div></div>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="sres">
+  <div class="rwrap">
+    <div class="ccard">
+      <div class="cshine"></div>
+      <div style="font-family:'Orbitron',monospace;font-size:.34rem;color:rgba(0,200,83,.35);letter-spacing:.18em;font-weight:700">BCG GSD HUB · GRE SURVEY CAMPAIGN 2026</div>
+      <div class="cline"></div>
+      <div class="chero">🦸‍♀️</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.4);font-family:'Orbitron',monospace;letter-spacing:.08em">MISSION COMPLETE</div>
+      <div style="font-family:'Orbitron',monospace;font-size:clamp(1.2rem,4vw,2rem);color:var(--g);margin:.28rem 0;font-weight:900;text-shadow:0 0 20px rgba(0,200,83,.5)" id="crname"></div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.4);font-family:'Orbitron',monospace;letter-spacing:.06em;margin:.18rem 0" id="crsub">TODAY'S MISSION COMPLETE</div>
+      <div class="ob" style="font-size:clamp(.52rem,1.4vw,.78rem);color:var(--gold);margin:.3rem 0;font-weight:900;letter-spacing:.1em;text-shadow:0 0 12px rgba(255,215,0,.5)" id="crscore"></div>
+      <div class="cline"></div>
+      <div style="font-size:.6rem;color:rgba(255,255,255,.2);font-family:'Orbitron',monospace;letter-spacing:.06em" id="crdate"></div>
+    </div>
+    <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+      <button class="btn btn-g" style="flex:1;min-width:130px" onclick="restartFull()">↺ REPLAY</button>
+      <button class="btn btn-gold" style="flex:1;min-width:130px" onclick="openScore()">⊞ MY SCORECARD</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCORECARD -->
+<div class="screen" id="ssc">
+  <div class="scin">
+    <div style="text-align:center;margin-bottom:18px">
+      <div class="ob" style="font-size:clamp(10px,1.9vw,15px);color:var(--g);margin-bottom:5px;font-weight:900;letter-spacing:.1em">⊞ HERO DOSSIER</div>
+      <div style="font-size:11px;color:rgba(0,200,83,.35);font-family:'Orbitron',monospace;letter-spacing:.08em">Office Quest · GRE Survey Edition 2026</div>
+    </div>
+    <div style="display:flex;gap:9px;margin-bottom:18px">
+      <input class="fi" id="sc-email" type="email" placeholder="Enter email to retrieve dossier…" style="margin:0;flex:1"/>
+      <button class="btn btn-g" style="width:auto;padding:11px 14px;font-size:.52rem" onclick="lookupScore()">SCAN</button>
+    </div>
+    <div id="sc-result"></div>
+    <button class="btnback ob" onclick="goBackScore()">← RETURN</button>
+  </div>
+</div>
+
+<!-- DAY PICKER -->
+<div class="screen" id="sdp">
+  <div class="dpcard" style="max-width:min(600px,96vw)">
+    <div style="font-family:'Orbitron',monospace;font-size:clamp(13px,2.5vw,18px);
+      color:var(--g);font-weight:900;letter-spacing:.08em;margin-bottom:4px">
+      🦸‍♀️ &nbsp;OFFICE QUEST 2026</div>
+    <div style="font-family:'Orbitron',monospace;font-size:clamp(7px,1vw,9px);
+      color:rgba(0,200,83,.4);letter-spacing:.12em;margin-bottom:16px">
+      BCG GSD HUB · GRE SURVEY CAMPAIGN · JUN 9–20</div>
+    <!-- Live countdown / status -->
+    <div id="sdp-countdown" style="background:rgba(0,200,83,.06);border:1px solid rgba(0,200,83,.2);
+      border-radius:12px;padding:clamp(12px,2vh,18px);margin-bottom:16px;text-align:center;
+      min-height:56px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+    </div>
+    <!-- Mission grid -->
+    <div class="dbgrid" id="dbgrid"></div>
+    <button class="btnback ob" onclick="showSc('sw');if(typeof _countdownTimer!=='undefined')clearInterval(_countdownTimer)">← MAIN MENU</button>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="screen" id="sadl">
+  <div class="alcrd">
+    <div class="ob" style="font-size:clamp(10px,2vw,14px);color:var(--acc);margin-bottom:8px;letter-spacing:.1em;font-weight:900">⬡ SECURE ACCESS</div>
+    <div style="font-size:12px;color:rgba(255,61,113,.35);margin-bottom:18px;font-family:'Orbitron',monospace;letter-spacing:.08em">Office Quest Control Panel</div>
+    <div class="ob" style="font-size:.52rem;color:rgba(255,61,113,.5);text-align:left;margin-bottom:.28rem;letter-spacing:.1em">HERO ID</div>
+    <input class="fi" id="adm-id" placeholder="Enter admin ID…" autocomplete="off" style="border-color:rgba(255,61,113,.25)"/>
+    <div class="ob" style="font-size:.52rem;color:rgba(255,61,113,.5);text-align:left;margin-bottom:.28rem;letter-spacing:.1em">CLEARANCE CODE</div>
+    <input class="fi" id="adm-pw" type="password" placeholder="Enter password…" style="border-color:rgba(255,61,113,.25)"/>
+    <button class="btn" style="width:100%;background:linear-gradient(135deg,#6c3483,#4a0f7e);box-shadow:0 5px 0 #2a0a50,0 0 20px rgba(108,52,131,.3);color:#fff;padding:.86rem;font-size:.55rem;margin-top:.38rem;border-radius:8px;font-family:'Orbitron',monospace;letter-spacing:.08em" onclick="admLogin()">AUTHENTICATE</button>
+    <div style="color:var(--acc);font-size:11px;margin-top:9px;min-height:16px;font-family:'Orbitron',monospace" id="adm-err"></div>
+    <div style="margin-top:12px"><span class="admlink" onclick="showSc('sw')">← BACK TO GAME</span></div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="screen" id="sadm">
+  <div class="ain">
+    <div class="atitle">⬡ MISSION CONTROL — OFFICE QUEST 2026</div>
+    <div class="asub">REAL-TIME HERO DATABASE</div>
+    <div class="atb">
+      <button class="btndl" onclick="dlXLSX()">⬇ EXPORT .XLSX</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1">
+        <button class="btnrf ob" onclick="renderAdm()" style="background:rgba(0,200,83,.15);border-color:rgba(0,200,83,.5)">↻ REFRESH</button>
+        <button class="btnrf ob" onclick="clearAllData()" style="background:rgba(255,61,113,.12);border-color:rgba(255,61,113,.4);color:#FF3D71">🗑 CLEAR DATA</button>
+        <input class="fsrch" id="adm-srch" placeholder="🔍 Search player name or email…" oninput="renderAdm()" style="flex:1;min-width:180px"/>
+      </div>
+      <div id="adm-live-status" style="font-family:Orbitron,monospace;font-size:8px;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-top:4px;width:100%"></div>
+      <button class="btnback ob" style="width:auto;margin:0;padding:8px 14px;font-size:10px;letter-spacing:.06em" onclick="showSc('sw')">← EXIT</button>
+    </div>
+    <div id="adm-tw" class="twrap"></div>
+
+    
+    </div>
+
+    <!-- ── DAILY PASSWORDS ── -->
+    <div style="margin-top:16px;padding:14px;background:rgba(255,61,113,.05);
+      border:1px solid rgba(255,61,113,.2);border-radius:10px">
+      <div style="font-family:Orbitron,monospace;font-size:9px;color:var(--acc);
+        font-weight:900;letter-spacing:.1em;margin-bottom:10px">
+        🔑 DAILY PASSWORDS — SHARE ON SLACK AT 12 PM IST</div>
+      <div id="adm-pw-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let _countdownTimer=null; // global
+let _admRefreshTimer=null; // admin auto-refresh
+// Inject antBlink animation
+(function(){const s=document.createElement('style');
+s.textContent='@keyframes antBlink{0%,100%{opacity:0}50%{opacity:1}}';
+document.head.appendChild(s);})();
+let _pwDayIdx=0; // tracks which day password prompt is for — declared before any onclick fires
+
+// ═══════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════
+const ADMIN_ID='ROLI12345',ADMIN_PW='ROLI12345';
+const SURVEY_URL='https://www.113.vovici.net/se/13B2588B28C96694';
+const START_DATE_IST='2026-06-16';
+const TEST_MODE=false;
+
+// ── Google Sheet backend (set this after deploying the Apps Script) ──
+
+// ── Daily passwords — post each on Slack at 12 PM IST ──────────────
+const DAY_PASSWORDS=[
+  'GRE@Bolt7X','Qx9#Surge2','Neon5!Kite','Blaze#4Orb','Yxt2@Flare'
+];
+// ── Session-only unlock — cleared on every page reload ──────────────
+// No localStorage persistence: passwords must be entered every session.
+const PW_KEY='oq_pw_unlocked'; // kept for compatibility (not used for unlock state)
+const _sessionUnlocked = new Set(); // in-memory only
+
+function isDayUnlocked(i){ return _sessionUnlocked.has(i); }
+function markUnlocked(i){
+  _sessionUnlocked.add(i);
+  // Record unlock timestamp (for admin tracking only — not used for gate)
+  const now=new Date();
+  const ist=new Date(now.getTime()+now.getTimezoneOffset()*60000+5.5*3600000);
+  const ts=ist.getFullYear()+'-'+String(ist.getMonth()+1).padStart(2,'0')+'-'+
+    String(ist.getDate()).padStart(2,'0')+'T'+
+    String(ist.getHours()).padStart(2,'0')+':'+String(ist.getMinutes()).padStart(2,'0')+':'+
+    String(ist.getSeconds()).padStart(2,'0')+' IST';
+  try{const t=JSON.parse(localStorage.getItem('oq_pw_ts')||'{}');t[i]=ts;localStorage.setItem('oq_pw_ts',JSON.stringify(t));}catch(e){}
+}
+function getPwUnlockTime(i){
+  try{const t=JSON.parse(localStorage.getItem('oq_pw_ts')||'{}');return t[i]||null;}catch(e){return null;}
+}
+// Compatibility stubs (no longer used for persistence)
+function getUnlocked(){ return [..._sessionUnlocked]; }
+function setUnlocked(){} // no-op
+
+// ═══════════════════════════════════
+// QUESTION BANK
+// ═══════════════════════════════════
+const QS=[
+  { seg:'Office Environment',
+    q:'You walk into the office on a Monday. The lights are harsh, it\u2019s freezing, someone\u2019s on a loud call nearby, and the air feels stale. By 10am you\u2019ve achieved approximately nothing. Which four factors does the GRE survey specifically measure under \u201coverall ambient environment\u201d?',
+    opts:[
+      'Desk size, chair comfort, monitor height, floor cleanliness',
+      'Lighting, temperature, noise, and air quality',
+      'Internet speed, printer access, locker availability, digital signage',
+      'Natural light, plants, colour scheme, and ceiling height'
+    ], ans:1 },
+  { seg:'Social & Cultural Aspects',
+    q:'A sharp candidate walks into the BCG office for their final round interview. Before they\u2019ve met anyone, they\u2019ve already formed an impression. Which GRE survey question is most directly concerned with that moment?',
+    opts:[
+      'Support for client meetings hosted in the office',
+      'Appeal of the office to potential new recruits',
+      'Your overall experience working in the office',
+      'Effectiveness of video conferencing in the office'
+    ], ans:1 },
+  { seg:'In-Office Experiences',
+    q:'You book a meeting room. You find it (eventually). The screen won\u2019t connect. You restart it twice. The client joins late because you couldn\u2019t sort the AV in time. The whole thing took 25 minutes of stress for a 30-minute meeting. Which section of the GRE survey is built to capture that entire chain of events as one experience?',
+    opts:[
+      'Office Environment \u2014 it covers technical equipment',
+      'Overall Feedback \u2014 you\u2019d need to write it in comments',
+      'In-Office Experiences \u2014 it measures end-to-end moments in your day, not just individual features',
+      'Office Experience \u2014 it covers effectiveness of video conferencing'
+    ], ans:2 },
+  { seg:'In-Office Experiences',
+    q:'You walk past a screen in the office corridor. It\u2019s showing last week\u2019s events, an outdated floor plan, and something about a town hall that already happened. The GRE survey rates your satisfaction with this. What is it measuring?',
+    opts:[
+      'The quality of your office IT infrastructure',
+      'Using digital signage to stay informed about office news and events',
+      'The appeal of the office to new recruits',
+      'Local office experience support (concierge/reception)'
+    ], ans:1 },
+  { seg:'Sustainability & Big Picture',
+    q:'You\u2019ve just clicked through 40 satisfaction scales. Very Satisfied to Very Dissatisfied, again and again. Then, right at the end, the survey asks: \u201cIf there was one thing you could change about the overall office experience \u2014 what would it be?\u201d Why does this question matter more than you might think?',
+    opts:[
+      'It\u2019s just there to make the survey feel personal \u2014 the team doesn\u2019t really read these',
+      'It\u2019s a legal requirement for all employee surveys',
+      'It catches the things that don\u2019t fit neatly into any rating scale \u2014 and the GRE team reads every single response',
+      'It\u2019s only relevant if you selected Dissatisfied somewhere earlier'
+    ], ans:2 },
+];
+const LEVELS=[
+  {n:'Office Environment',    e:'🌡️',  c:'#00e5ff', g:'#004a55'},
+  {n:'Social & Culture',      e:'🤝', c:'#aa00ff', g:'#3a006a'},
+  {n:'In-Office Experiences', e:'📅', c:'#FFD700', g:'#5a4a00'},
+  {n:'Digital & Signage',     e:'📡', c:'#FF6D00', g:'#5a2a00'},
+  {n:'Big Picture',           e:'🚀', c:'#FF3D71', g:'#6a0030'},
+];
+
+const WWIDTH=5400; // longer path per day
+
+// One ? block per day, always near the end
+// Block x=5000 near end of 5400px world, y=80 = reachable from ground jump
+const BLOCKS=[
+  {x:5000,y:80},{x:5000,y:80},{x:5000,y:80},
+  {x:5000,y:80},{x:5000,y:80}
+];
+
+// ═══════════════════════════════════
+// STORAGE
+// Primary: Google Sheets via Apps Script (truly live, all devices)
+// Fallback: localStorage (this device only)
+// ═══════════════════════════════════
+const SK='oq7', RK='oq7r';
+
+// PASTE YOUR APPS SCRIPT URL HERE after setup:
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxDc_5WCRwVyjwXbUX7vUYTTPTgvFz9XNB7iHRTqltR-YT4kxsRqUGu3hqbwfj3144/exec';
+
+const gS=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}')}catch{return{}}};
+const sS=d=>localStorage.setItem(SK,JSON.stringify(d));
+const gR=()=>{try{return JSON.parse(localStorage.getItem(RK)||'[]')}catch{return[]}};
+const gP=e=>gS()[e.toLowerCase()]||null;
+
+function postToSheet(action,payload){
+  if(!SHEET_URL)return;
+  const body=JSON.stringify({action,...payload});
+
+  // Method 1: sendBeacon — works in sandboxed iframes, fire-and-forget POST
+  try{
+    if(navigator.sendBeacon){
+      const blob=new Blob([body],{type:'text/plain'});
+      if(navigator.sendBeacon(SHEET_URL,blob))return;
+    }
+  }catch(e){}
+
+  // Method 2: fetch no-cors (works if sandbox allows external fetch)
+  try{
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:body});
+    return;
+  }catch(e){}
+
+  // Method 3: JSONP script tag (fallback)
+  try{
+    const s=document.createElement('script');
+    s.src=SHEET_URL+'?data='+encodeURIComponent(body);
+    document.head.appendChild(s);
+    setTimeout(()=>{try{s.remove();}catch(e){}},8000);
+  }catch(e){}
+}
+
+function iP(name,email){
+  const s=gS(),k=email.toLowerCase();
+  if(!s[k])s[k]={name,email:k,total:0,streak:0,days:{}};
+  else if(!s[k].days)s[k].days={};
+  sS(s);
+  postToSheet('register',{name,email:k});
+  return s[k];
+}
+
+const aR=r=>{
+  const a=gR();a.push(r);localStorage.setItem(RK,JSON.stringify(a));
+  const _dayDates2=['2026-06-16','2026-06-17','2026-06-18','2026-06-19','2026-06-22'];
+  postToSheet('response',{
+    ...r,
+    timeTakenSec: _levelStartTs ? Math.round((Date.now()-_levelStartTs)/1000) : null,
+    onCorrectDay: _dayDates2[(r.day||1)-1] === getISTDateStr()
+  });
+};
+
+const hP=(e,d)=>{const p=gP(e);return p&&p.days&&p.days[d]!==undefined};
+
+function sD(email,day,pts,idx,elig){
+  const s=gS(),k=email.toLowerCase();if(!s[k])return;
+  const _now=new Date();
+  const _ist=new Date(_now.getTime()+_now.getTimezoneOffset()*60000+5.5*3600000);
+  const _tsIST=_ist.getFullYear()+'-'+String(_ist.getMonth()+1).padStart(2,'0')+'-'+
+    String(_ist.getDate()).padStart(2,'0')+'T'+
+    String(_ist.getHours()).padStart(2,'0')+':'+String(_ist.getMinutes()).padStart(2,'0')+':'+
+    String(_ist.getSeconds()).padStart(2,'0')+' IST';
+  // Time taken to complete this level (seconds, from pickDay to submitFinal)
+  const timeTakenSec = _levelStartTs ? Math.round((Date.now()-_levelStartTs)/1000) : null;
+  // Did they answer on the correct designated day (in IST)?
+  const _dayDates=['2026-06-16','2026-06-17','2026-06-18','2026-06-19','2026-06-22'];
+  const _todayIST=getISTDateStr();
+  const onCorrectDay = _dayDates[day-1] === _todayIST;
+  s[k].days[day]={pts,idx,elig,ts:Date.now(),tsIST:_tsIST,timeTakenSec,onCorrectDay};
+  s[k].total=Object.values(s[k].days).reduce((a,d)=>a+(d.pts||0),0);
+  let str=0;for(let d=day;d>=1;d--){if(s[k].days[d])str++;else break;}
+  s[k].streak=str;s[k].last=day;sS(s);
+  postToSheet('player',s[k]);
+}
+
+// ═══════════════════════════════════
+// DATE
+// ═══════════════════════════════════
+function getIST(){const n=new Date();return new Date(n.getTime()+n.getTimezoneOffset()*60000+5.5*3600000)}
+function getWD(){
+  // 5 campaign days (12:00 PM IST = 06:30 UTC each):
+  // D1=Jun16(Mon), D2=Jun17(Tue), D3=Jun18(Wed), D4=Jun19(Thu), D5=Jun22(Mon)
+  return [
+    new Date(Date.UTC(2026,5,16,6,30,0)),
+    new Date(Date.UTC(2026,5,17,6,30,0)),
+    new Date(Date.UTC(2026,5,18,6,30,0)),
+    new Date(Date.UTC(2026,5,19,6,30,0)),
+    new Date(Date.UTC(2026,5,22,6,30,0))
+  ];
+}
+function getISTDateStr(){
+  // Returns "YYYY-MM-DD" in IST timezone
+  const now=new Date();
+  const ist=new Date(now.getTime()+now.getTimezoneOffset()*60000+5.5*3600000);
+  return ist.getFullYear()+'-'+String(ist.getMonth()+1).padStart(2,'0')+'-'+String(ist.getDate()).padStart(2,'0');
+}
+function getCurDay(){
+  // TEST_MODE: return last day active so everything is testable
+  if(TEST_MODE)return{active:0,next:null,days:getWD()};
+  const days=getWD();
+  const now=new Date();
+  const todayIST=getISTDateStr();
+  let active=null, next=null;
+  for(let i=0;i<days.length;i++){
+    // Convert unlock UTC time to IST date string for comparison
+    const ist=new Date(days[i].getTime()+days[i].getTimezoneOffset()*60000+5.5*3600000);
+    const dayIST=ist.getFullYear()+'-'+String(ist.getMonth()+1).padStart(2,'0')+'-'+String(ist.getDate()).padStart(2,'0');
+    if(dayIST===todayIST&&now>=days[i]){
+      active=i; // today, past 12pm IST
+    }
+    if(now<days[i]&&next===null){
+      next=i; // next future unlock
+    }
+  }
+  return{active,next,days};
+}
+
+// ═══════════════════════════════════
+// STAR FIELD
+// ═══════════════════════════════════
+(function(){
+  ['starCvs','starCvs2'].forEach(id=>{
+    const cvs=document.getElementById(id);if(!cvs)return;
+    const ctx=cvs.getContext('2d');let stars=[];
+    function resize(){cvs.width=window.innerWidth;cvs.height=window.innerHeight}
+    function init(){stars=[];for(let i=0;i<200;i++){
+      const bright=Math.random()>.9;
+      stars.push({x:Math.random()*cvs.width,y:Math.random()*cvs.height,
+        r:bright?Math.random()*2+.8:Math.random()*1.2+.2,
+        a:Math.random(),da:(Math.random()-.5)*.008,
+        c:Math.random()>.92?`hsl(${120+Math.random()*60},80%,75%)`:
+          Math.random()>.85?`hsl(${200+Math.random()*40},70%,80%)`:'#fff'})}}
+    function draw(){
+      ctx.clearRect(0,0,cvs.width,cvs.height);
+      stars.forEach(s=>{
+        s.a=Math.max(.05,Math.min(1,s.a+s.da));
+        if(s.a<=.05||s.a>=1)s.da*=-1;
+        ctx.globalAlpha=s.a;
+        if(s.r>1.5){ctx.shadowBlur=6;ctx.shadowColor=s.c}
+        ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+        ctx.shadowBlur=0;
+      });
+      ctx.globalAlpha=1;requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize',()=>{resize();init()});
+    resize();init();draw();
+  });
+})();
+
+
+// ═══════════════════════════════════
+// PLATFORMS + GEMS DATA
+// ═══════════════════════════════════
+// platforms: {x, y, w} — y = bottom from ground level
+// Per-day platform layouts (each day = one long path)
+// y = height above grass in physics px
+const DAY_PLATFORMS = [
+  // Day 2
+  [{x:350,y:110,w:170},{x:850,y:95,w:180},{x:1450,y:120,w:160},{x:2050,y:105,w:190},{x:2650,y:115,w:170},{x:3250,y:100,w:180},{x:3850,y:110,w:160},{x:4450,y:105,w:180}],
+  // Day 3
+  [{x:500,y:105,w:190},{x:1000,y:115,w:170},{x:1600,y:100,w:180},{x:2200,y:120,w:160},{x:2800,y:105,w:190},{x:3400,y:115,w:170},{x:4000,y:100,w:180},{x:4600,y:110,w:160}],
+  // Day 4
+  [{x:450,y:115,w:180},{x:950,y:100,w:190},{x:1550,y:110,w:170},{x:2150,y:105,w:180},{x:2750,y:120,w:160},{x:3350,y:100,w:190},{x:3950,y:115,w:170},{x:4550,y:105,w:180}],
+  // Day 5
+  [{x:380,y:100,w:180},{x:880,y:118,w:165},{x:1480,y:105,w:185},{x:2080,y:112,w:170},{x:2680,y:100,w:180},{x:3280,y:115,w:165},{x:3880,y:108,w:185},{x:4480,y:100,w:170}],
+  // Day 6
+  [{x:420,y:112,w:175},{x:920,y:100,w:185},{x:1520,y:115,w:165},{x:2120,y:105,w:180},{x:2720,y:110,w:175},{x:3320,y:100,w:185},{x:3920,y:115,w:165},{x:4520,y:108,w:180}],
+];
+// active platforms for current day (set in buildWorld)
+let platforms = DAY_PLATFORMS[0];
+
+// Per-day collectibles — must collect ALL to unlock the end question
+// Each item: {x, yAboveGrass, e, c, label}
+// L = ground level (~40px), H = jump required (~130-150px, above platform)
+const DAY_ITEMS = [
+  // Day 2 — Office Experience: what helps you focus vs collaborate
+  [
+    {x:550,  yAboveGrass:40,  e:'☕', c:'#a0522d', label:'Coffee #2'},
+    {x:1100, yAboveGrass:148, e:'🎧', c:'#aa00ff', label:'Focus Mode'},
+    {x:1800, yAboveGrass:42,  e:'📝', c:'#ff8f00', label:'Sticky Notes'},
+    {x:2500, yAboveGrass:142, e:'💻', c:'#00e5ff', label:'Laptop'},
+    {x:3200, yAboveGrass:40,  e:'📊', c:'#FFD700', label:'Slide Deck'},
+    {x:3900, yAboveGrass:145, e:'🤝', c:'#00c853', label:'Whiteboard'},
+    {x:4600, yAboveGrass:42,  e:'💼', c:'#4a90d9', label:'Briefcase'},
+  ],
+  // Day 3 — Office Environment: the four ambient factors
+  [
+    {x:500,  yAboveGrass:42,  e:'💡', c:'#FFD700', label:'Lighting'},
+    {x:1100, yAboveGrass:145, e:'🌡️', c:'#FF5722', label:'Temperature'},
+    {x:1800, yAboveGrass:40,  e:'🔇', c:'#607D8B', label:'Noise Level'},
+    {x:2500, yAboveGrass:148, e:'🌿', c:'#00c853', label:'Air Quality'},
+    {x:3200, yAboveGrass:42,  e:'☕', c:'#a0522d', label:'Coffee Break'},
+    {x:3900, yAboveGrass:140, e:'🪟', c:'#00e5ff', label:'Natural Light'},
+    {x:4600, yAboveGrass:40,  e:'🎯', c:'#FF3D71', label:'Focus Zone'},
+  ],
+  // Day 4 — Office Environment: ergonomics
+  [
+    {x:500,  yAboveGrass:40,  e:'🪑', c:'#4a90d9', label:'Good Chair'},
+    {x:1100, yAboveGrass:148, e:'🖥️', c:'#00e5ff', label:'Monitor'},
+    {x:1800, yAboveGrass:42,  e:'⌨️', c:'#607D8B', label:'Keyboard'},
+    {x:2500, yAboveGrass:140, e:'🧍', c:'#00c853', label:'Stand-up Desk'},
+    {x:3200, yAboveGrass:40,  e:'☕', c:'#a0522d', label:'Coffee'},
+    {x:3900, yAboveGrass:145, e:'💊', c:'#FF3D71', label:'Paracetamol'},
+    {x:4600, yAboveGrass:42,  e:'🏃', c:'#FFD700', label:'Break Walk'},
+  ],
+  // Day 5 — Social & Culture: your home office
+  [
+    {x:500,  yAboveGrass:42,  e:'🏢', c:'#4a90d9', label:'Delhi Office'},
+    {x:1100, yAboveGrass:145, e:'✈️', c:'#00e5ff', label:'Mumbai Trip'},
+    {x:1800, yAboveGrass:40,  e:'🪪', c:'#FFD700', label:'ID Badge'},
+    {x:2500, yAboveGrass:148, e:'📍', c:'#FF3D71', label:'Home Base'},
+    {x:3200, yAboveGrass:42,  e:'☕', c:'#a0522d', label:'Office Coffee'},
+    {x:3900, yAboveGrass:140, e:'🗺️', c:'#00c853', label:'Floor Map'},
+    {x:4600, yAboveGrass:40,  e:'🤝', c:'#aa00ff', label:'Local Team'},
+  ],
+  // Day 6 — Social & Culture: recruit appeal
+  [
+    {x:500,  yAboveGrass:40,  e:'🎯', c:'#FF3D71', label:'First Impression'},
+    {x:1100, yAboveGrass:148, e:'🏢', c:'#4a90d9', label:'Reception Area'},
+    {x:1800, yAboveGrass:42,  e:'☕', c:'#a0522d', label:'Welcome Coffee'},
+    {x:2500, yAboveGrass:140, e:'🎨', c:'#aa00ff', label:'Office Vibe'},
+    {x:3200, yAboveGrass:40,  e:'👔', c:'#00e5ff', label:'BCG Branding'},
+    {x:3900, yAboveGrass:145, e:'🌟', c:'#FFD700', label:'Culture'},
+    {x:4600, yAboveGrass:42,  e:'🤝', c:'#00c853', label:'Interview Room'},
+  ]
+];
+// Active day items — set in buildWorld
+let gemDefs = DAY_ITEMS[0];
+let gemsCollected = 0;
+let itemsRequired = 0; // total items this day
+let questionUnlocked = false; // true only when all items collected
+let gemElements = []; // {el, x, yAboveGrass, collected}
+
+let speedLineTimer = 0;
+let dashTrailTimer = 0;
+let jumpGhostPending = false;
+
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let pname='',pemail='',coins=0;
+let px=80,py=0,pvy=0,onGround=true;
+const GROUND=114; // px from viewport bottom where grass top sits
+let gameRunning=false,qOpen=false;
+let keys={l:false,r:false,u:false};
+let interactables=[];
+let lastT=0,dustT=0;
+let curPlayer=null,curQIdx=null,selOpt=null;
+let syAnswered=false,syElig=false,prevScr='sw';
+let sessionAnswered=false; // true only after submitFinal() this session
+let _levelStartTs=0; // epoch ms when current level was started
+
+// ═══════════════════════════════════
+// SCREENS
+// ═══════════════════════════════════
+function showSc(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+// ═══════════════════════════════════
+// FLOW
+// ═══════════════════════════════════
+function handleStart(){
+  const n=document.getElementById('p-name').value.trim();
+  if(!n){showHUDWarning('⚠ Please enter your hero name!');return}
+  if(n.length<2){showHUDWarning('⚠ Name too short — be more heroic!');return}
+  pname=n;
+  // Use name as the unique key (lowercase, no spaces) for storage
+  pemail=n.toLowerCase().replace(/\s+/g,'_')+'@oq.local';
+  curPlayer=iP(n,pemail);showSc('sht');
+}
+function startGame(){
+  coins=Object.keys(curPlayer.days||{}).length;
+  document.getElementById('hname').textContent=pname.split(' ')[0].toUpperCase();
+  document.getElementById('sylink').href=SURVEY_URL;
+  document.getElementById('sylink2').href=SURVEY_URL;
+  updateHUD();
+  showDayPicker(); // always show picker; password gates each day
+}
+
+function showDayPicker(){
+  clearInterval(_countdownTimer);
+  const pd=gP(pemail)||{days:{}};
+  const grid=document.getElementById('dbgrid');
+  if(!grid)return;
+  grid.innerHTML='';
+
+  for(let i=0;i<5;i++){
+    const lv=LEVELS[i];
+    const played=!!(pd.days&&pd.days[i+1]);
+    const unlocked=isDayUnlocked(i)||TEST_MODE;
+
+    const cell=document.createElement('div');
+    cell.style.cssText='border-radius:12px;padding:clamp(8px,1.5vw,14px) 6px;text-align:center;'+
+      'display:flex;flex-direction:column;align-items:center;gap:4px;'+
+      'font-family:Orbitron,monospace;font-size:7px;letter-spacing:.05em;'+
+      'border:2px solid;position:relative;min-height:86px;justify-content:center;transition:all .2s';
+
+    if(played){
+      cell.style.cssText+=';border-color:rgba(0,200,83,.5);background:rgba(0,200,83,.08);cursor:default';
+      cell.innerHTML='<span style="font-size:18px">'+lv.e+'</span>'+
+        '<span style="color:var(--gold);font-weight:900;font-size:7px">D'+(i+1)+'</span>'+
+        '<span style="color:#80ffb0;font-size:6px">✓ DONE</span>';
+    } else if(unlocked){
+      cell.style.cssText+=';border-color:var(--gold);background:rgba(255,215,0,.1);'+
+        'box-shadow:0 0 16px rgba(255,215,0,.3);cursor:pointer;animation:blockPulse 1.4s ease-in-out infinite';
+      cell.innerHTML='<span style="font-size:18px">'+lv.e+'</span>'+
+        '<span style="color:var(--gold);font-weight:900;font-size:7px">D'+(i+1)+'</span>'+
+        '<span style="color:var(--gold);font-size:6px">▶ PLAY NOW</span>';
+      cell.onclick=()=>pickDay(i);
+    } else {
+      cell.style.cssText+=';border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.02);cursor:pointer;opacity:.5';
+      cell.innerHTML='<span style="font-size:18px;filter:grayscale(1) brightness(.4)">'+lv.e+'</span>'+
+        '<span style="color:rgba(255,255,255,.4);font-weight:900;font-size:7px">D'+(i+1)+'</span>'+
+        '<span style="color:rgba(255,255,255,.3);font-size:5.5px">🔒 TAP TO UNLOCK</span>';
+      cell.onclick=()=>showPasswordPrompt(i);
+    }
+    grid.appendChild(cell);
+  }
+
+  // Status banner + countdown timer
+  const banner=document.getElementById('sdp-countdown');
+  if(banner){
+    const hasPlayable=Array.from({length:5},(_,i)=>i).some(i=>isDayUnlocked(i)&&!(pd.days&&pd.days[i+1]));
+    if(hasPlayable){
+      banner.innerHTML='<div style="font-family:Orbitron,monospace;font-size:clamp(9px,1.4vw,12px);'+
+        'color:var(--gold);font-weight:900;letter-spacing:.08em">⚡ YOU HAVE AN ACTIVE MISSION — PLAY NOW!</div>';
+    } else {
+      banner.innerHTML='<div style="font-family:Orbitron,monospace;font-size:clamp(8px,1.2vw,11px);'+
+        'color:rgba(0,200,83,.55);letter-spacing:.07em;line-height:1.9">'+
+        '🔒 Each mission unlocks with a daily password<br>'+
+        '<span style="color:rgba(255,255,255,.4);font-size:.9em">Password shared on '+
+        '<strong style="color:#fff">GSD Hub Slack</strong> — tap any locked day to enter it</span></div>';
+    }
+  }
+  SFX.whoosh();
+  showSc('sdp');
+}
+
+function showPasswordPrompt(dayIdx){
+  _pwDayIdx=dayIdx;
+  const lv=LEVELS[dayIdx];
+  document.getElementById('pw-day-icon').textContent=lv.e;
+  document.getElementById('pw-day-title').textContent='DAY '+(dayIdx+1)+' · '+lv.n;
+  document.getElementById('pw-input').value='';
+  document.getElementById('pw-err').textContent='';
+  document.getElementById('pw-input').style.borderColor='rgba(0,200,83,.3)';
+  document.getElementById('pw-modal').style.display='flex';
+  SFX.pop();
+  setTimeout(()=>{const inp=document.getElementById('pw-input');if(inp)inp.focus();},80);
+}
+function closePwModal(){
+  document.getElementById('pw-modal').style.display='none';
+}
+function submitPassword(){
+  const inp=document.getElementById('pw-input');
+  const err=document.getElementById('pw-err');
+  if(!inp)return;
+  const entered=inp.value.trim().toUpperCase();
+  const correct=(DAY_PASSWORDS[_pwDayIdx]||'').toUpperCase();
+
+  if(entered===correct){
+    SFX.passwordOk();
+    markUnlocked(_pwDayIdx); // records unlock timestamp
+    closePwModal();
+    showDayPicker();
+    setTimeout(()=>pickDay(_pwDayIdx),350);
+  } else {
+    SFX.error();
+    err.textContent='❌ WRONG PASSWORD — CHECK SLACK';
+    inp.value='';
+    inp.style.borderColor='#FF3D71';
+    inp.focus();
+    setTimeout(()=>{err.textContent='';inp.style.borderColor='rgba(0,200,83,.3)';},2500);
+  }
+}
+
+
+function pickDay(idx){
+  if(!TEST_MODE&&!isDayUnlocked(idx)){
+    showPasswordPrompt(idx); return;
+  }
+  curQIdx=idx;px=80;py=0;pvy=0;vx=0;onGround=true;
+  gemsCollected=0;questionUnlocked=false;itemsRequired=0;sessionAnswered=false;
+  _levelStartTs=Date.now(); // record when this level was started
+  buildWorld();showSc('sg');updateHUD();
+  showLvlBanner(idx,()=>{gameRunning=true;lastT=performance.now();requestAnimationFrame(loop);});
+}
+
+// ═══════════════════════════════════
+// WORLD BUILDER
+// ═══════════════════════════════════
+function mkEl(t,c){const e=document.createElement(t);if(c)e.className=c;return e}
+
+// Distant futuristic city building
+
+// Per-day building themes
+
+// ── Per-city visual config (sky, ground, platforms, clouds) ──────────
+const CITIES=[
+  {name:'Office Environment', country:'BCG GSD',
+   sky:'linear-gradient(180deg,#000510 0%,#00071a 20%,#001035 40%,#001a50 60%,#002040 75%,#001020 100%)',
+   groundGrass:'linear-gradient(180deg,#1a4a6a,#0d2a40)',groundSoil:'linear-gradient(180deg,#0a1825,#040e18)',
+   rootCol:'rgba(0,150,200,.5)',platTop:'#2a5a7a',platMid:'#102a40',platBot:'#080c14',
+   fog:'rgba(0,20,40,.4)',winCol:'rgba(0,200,255,.85)',
+   clouds:[['☁️','💨']],
+   nebulas:[{c:'rgba(0,80,160,.5)',l:'18%',t:'10%',w:'300px',h:'150px'}]},
+  {name:'Social & Culture', country:'BCG GSD',
+   sky:'linear-gradient(180deg,#0a0020 0%,#180840 20%,#2d0a60 40%,#4a1060 55%,#6a1850 70%,#241410 100%)',
+   groundGrass:'linear-gradient(180deg,#5a1a6a,#3a0a50)',groundSoil:'linear-gradient(180deg,#2a0a3a,#160525)',
+   rootCol:'rgba(160,60,200,.5)',platTop:'#6a2a8a',platMid:'#3a0a5a',platBot:'#180325',
+   fog:'rgba(80,0,120,.35)',winCol:'rgba(200,100,255,.85)',
+   clouds:[['✨','🌟']],
+   nebulas:[{c:'rgba(100,0,150,.5)',l:'16%',t:'12%',w:'300px',h:'150px'}]},
+  {name:'In-Office Experiences', country:'BCG GSD',
+   sky:'linear-gradient(180deg,#100400 0%,#1e0800 18%,#300e00 34%,#481400 48%,#7a2000 70%,#a03818 100%)',
+   groundGrass:'linear-gradient(180deg,#4a3010,#2d1e08)',groundSoil:'linear-gradient(180deg,#2a1808,#160c04)',
+   rootCol:'rgba(200,140,40,.5)',platTop:'#6a3010',platMid:'#3a1808',platBot:'#180804',
+   fog:'rgba(60,20,0,.3)',winCol:'rgba(255,160,60,.9)',
+   clouds:[['☀️','🌤️']],
+   nebulas:[{c:'rgba(120,40,0,.5)',l:'15%',t:'10%',w:'340px',h:'160px'}]},
+  {name:'Digital & Signage', country:'BCG GSD',
+   sky:'linear-gradient(180deg,#000508 0%,#000c14 20%,#001520 35%,#002030 65%,#001020 88%,#000810 100%)',
+   groundGrass:'linear-gradient(180deg,#003a38,#001e1c)',groundSoil:'linear-gradient(180deg,#001214,#00080a)',
+   rootCol:'rgba(0,180,170,.5)',platTop:'#006060',platMid:'#003030',platBot:'#001818',
+   fog:'rgba(0,40,40,.4)',winCol:'rgba(0,220,210,.85)',
+   clouds:[['💻','📡']],
+   nebulas:[{c:'rgba(0,100,120,.5)',l:'18%',t:'10%',w:'290px',h:'150px'}]},
+  {name:'Big Picture', country:'BCG GSD',
+   sky:'linear-gradient(180deg,#050008 0%,#0a0018 18%,#150030 32%,#250050 45%,#500040 67%,#8a3010 85%,#d08000 100%)',
+   groundGrass:'linear-gradient(180deg,#3a1a50,#20084a)',groundSoil:'linear-gradient(180deg,#180830,#0a041e)',
+   rootCol:'rgba(200,140,0,.5)',platTop:'#7a5000',platMid:'#402800',platBot:'#201000',
+   fog:'rgba(80,40,0,.35)',winCol:'rgba(255,200,40,.95)',
+   clouds:[['✨','🌟']],
+   nebulas:[{c:'rgba(80,0,120,.5)',l:'18%',t:'10%',w:'330px',h:'170px'}]},
+];
+
+
+const DAY_THEMES=[
+  // D2 Office Environment — cool blue/cyan
+  {bg:'linear-gradient(180deg,#001525,#000c18)',winLit:'rgba(0,200,255,.9)',winDark:'rgba(0,8,20,.95)',
+   border:'rgba(0,180,255,.25)',glow:'rgba(0,200,255,.5)',antColor:'#00e5ff',
+   grass:'linear-gradient(180deg,#1a4a6a,#0d2a40)',soil:'linear-gradient(180deg,#0a1825,#040e18)',rootCol:'rgba(0,150,200,.5)'},
+  // D3 Social & Culture — purple/magenta
+  {bg:'linear-gradient(180deg,#1a0430,#0d0020)',winLit:'rgba(255,120,200,.85)',winDark:'rgba(15,4,30,.95)',
+   border:'rgba(180,60,220,.2)',glow:'rgba(200,80,255,.4)',antColor:'#cc44ff',
+   grass:'linear-gradient(180deg,#5a1a6a,#3a0a50)',soil:'linear-gradient(180deg,#2a0a3a,#160525)',rootCol:'rgba(160,60,200,.5)'},
+  // D4 In-Office XP — warm amber
+  {bg:'linear-gradient(180deg,#1a0800,#2a1000)',winLit:'rgba(255,160,40,.9)',winDark:'rgba(20,8,0,.95)',
+   border:'rgba(200,120,20,.2)',glow:'rgba(255,140,0,.45)',antColor:'#ff8800',
+   grass:'linear-gradient(180deg,#4a3010,#2d1e08)',soil:'linear-gradient(180deg,#2a1808,#160c04)',rootCol:'rgba(200,140,40,.5)'},
+  // D5 Digital & Signage — neon cyan tech
+  {bg:'linear-gradient(180deg,#000c14,#000508)',winLit:'rgba(0,240,220,.85)',winDark:'rgba(0,8,14,.95)',
+   border:'rgba(0,200,200,.2)',glow:'rgba(0,220,210,.5)',antColor:'#00ddd0',
+   grass:'linear-gradient(180deg,#003a38,#001e1c)',soil:'linear-gradient(180deg,#001214,#00080a)',rootCol:'rgba(0,180,170,.5)'},
+  // D6 Big Picture — cosmic gold/purple
+  {bg:'linear-gradient(180deg,#0a0018,#050010)',winLit:'rgba(255,200,40,.95)',winDark:'rgba(8,0,16,.95)',
+   border:'rgba(200,150,0,.25)',glow:'rgba(255,200,0,.55)',antColor:'#ffcc00',
+   grass:'linear-gradient(180deg,#3a1a50,#20084a)',soil:'linear-gradient(180deg,#180830,#0a041e)',rootCol:'rgba(200,140,0,.5)'},
+];
+
+
+function makeThemedBuilding(x, h, w, theme, variant){
+  const bldg=mkEl('div');
+  bldg.style.cssText=`position:absolute;left:${x}px;bottom:0;width:${w}px;height:${h}px;opacity:${.18+Math.random()*.15}`;
+  const body=mkEl('div');
+  // Building shape variants: 0=tower, 1=wide office block, 2=stepped pyramid, 3=cylinder-ish
+  const shapeType=variant%4;
+  let bodyShape='';
+  if(shapeType===0) bodyShape=`border-radius:4px 4px 0 0`;
+  else if(shapeType===1) bodyShape=`border-radius:2px 2px 0 0`;
+  else if(shapeType===2) bodyShape=`clip-path:polygon(8% 0%,92% 0%,100% 100%,0% 100%)`;
+  else bodyShape=`border-radius:8px 8px 0 0`;
+
+  body.style.cssText=`position:absolute;bottom:0;left:0;right:0;height:${h}px;
+    background:${theme.bg};${bodyShape};
+    border-left:1px solid ${theme.border};border-right:1px solid ${theme.border};
+    border-top:1px solid ${theme.border};overflow:hidden`;
+
+  // Floor-by-floor windows (more realistic)
+  const floorH=16,floorCount=Math.floor((h-20)/floorH);
+  const colCount=Math.max(2,Math.floor(w/14));
+  for(let f=0;f<floorCount;f++){
+    for(let col=0;col<colCount;col++){
+      const win=mkEl('div');
+      const lit=Math.random()>.35;
+      const ww=Math.max(5,Math.floor((w-16)/colCount)-4);
+      win.style.cssText=`position:absolute;
+        left:${8+col*(ww+4)}px;
+        bottom:${12+f*floorH}px;
+        width:${ww}px;height:10px;border-radius:1px;
+        ${lit?`background:${theme.winLit};box-shadow:0 0 6px ${theme.glow}`:`background:${theme.winDark}`}`;
+      body.appendChild(win);
+    }
+  }
+
+  // Rooftop details
+  // Water tower (variant 0,2)
+  if(shapeType===0||shapeType===2){
+    const tower=mkEl('div');
+    tower.style.cssText=`position:absolute;top:-${14+Math.random()*10}px;left:${w*.25}px;
+      width:${w*.25}px;height:${14+Math.random()*10}px;
+      background:${theme.bg};border:1px solid ${theme.border};border-radius:3px 3px 0 0`;
+    body.appendChild(tower);
+  }
+  // Antenna
+  const ant=mkEl('div');
+  const antH=10+Math.random()*20;
+  ant.style.cssText=`position:absolute;top:-${antH}px;left:${w*.5-1}px;
+    width:2px;height:${antH}px;
+    background:linear-gradient(180deg,${theme.antColor}99,${theme.antColor}30)`;
+  const alight=mkEl('div');
+  const blinkSpeed=(0.8+Math.random()*1.2).toFixed(1);
+  alight.style.cssText=`position:absolute;top:0;left:-2px;width:5px;height:5px;
+    border-radius:50%;color:${theme.antColor};background:${theme.antColor};
+    animation:antBlink ${blinkSpeed}s ease-in-out infinite`;
+  ant.appendChild(alight);
+  body.appendChild(ant);
+
+  // Rooftop helipad (large buildings, variant 1)
+  if(shapeType===1&&w>55){
+    const pad=mkEl('div');
+    pad.style.cssText=`position:absolute;top:4px;left:50%;transform:translateX(-50%);
+      width:${w*.4}px;height:${w*.4}px;border-radius:50%;
+      border:2px solid ${theme.antColor}60;opacity:.4`;
+    body.appendChild(pad);
+  }
+
+  bldg.appendChild(body);
+  return bldg;
+}
+
+// Day-specific decorative background elements (trees, signs, etc.)
+function makeDayDecor(W, dayIdx, theme){
+  const decors = [
+    // Day 1: Office towers, street lamps
+    ()=>{
+      // Street lamps every 300px
+      for(let lx=200;lx<WWIDTH-100;lx+=350+Math.random()*150){
+        const lamp=mkEl('div');
+        lamp.style.cssText=`position:absolute;left:${lx}px;bottom:0;width:4px;height:80px;
+          background:linear-gradient(180deg,#606060,#404040);opacity:.6`;
+        const head=mkEl('div');
+        head.style.cssText=`position:absolute;top:-6px;left:-8px;width:20px;height:8px;
+          border-radius:4px 4px 0 0;background:#888;
+          box-shadow:0 0 12px rgba(255,220,80,.6)`;
+        lamp.appendChild(head);W.appendChild(lamp);
+      }
+    },
+    // Day 2: Glowing data nodes
+    ()=>{
+      for(let nx=150;nx<WWIDTH-100;nx+=280+Math.random()*200){
+        const node=mkEl('div');
+        const ny=40+Math.random()*120;
+        node.style.cssText=`position:absolute;left:${nx}px;bottom:${ny}px;
+          width:12px;height:12px;border-radius:50%;
+          background:rgba(0,220,255,.4);border:2px solid rgba(0,220,255,.7);
+          box-shadow:0 0 16px rgba(0,220,255,.6);animation:antBlink ${1+Math.random()}s ease-in-out infinite`;
+        W.appendChild(node);
+        // Connection line to next node
+        if(nx+200<WWIDTH){
+          const line=mkEl('div');
+          line.style.cssText=`position:absolute;left:${nx+6}px;bottom:${ny+6}px;
+            width:${280+Math.random()*100}px;height:1px;
+            background:linear-gradient(90deg,rgba(0,220,255,.4),transparent);opacity:.5`;
+          W.appendChild(line);
+        }
+      }
+    },
+    // Day 3: Stars/moon, ambient dusk clouds
+    ()=>{
+      const moon=mkEl('div');
+      moon.style.cssText=`position:absolute;right:300px;top:60px;width:60px;height:60px;
+        border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e0,#ffd080);
+        box-shadow:0 0 40px rgba(255,200,80,.6),0 0 80px rgba(255,160,40,.3);opacity:.7;pointer-events:none`;
+      W.appendChild(moon);
+      // Silhouette birds
+      for(let b=0;b<8;b++){
+        const bird=mkEl('div');
+        bird.style.cssText=`position:absolute;left:${400+b*500+Math.random()*200}px;
+          bottom:${55+Math.random()*30}%;font-size:14px;opacity:.4;pointer-events:none;
+          animation:sBob ${2+Math.random()*2}s ease-in-out infinite alternate`;
+        bird.textContent='🐦';W.appendChild(bird);
+      }
+    },
+    // Day 4: Office furniture silhouettes, meeting tables in windows
+    ()=>{
+      for(let fx=100;fx<WWIDTH-100;fx+=400+Math.random()*200){
+        const desk=mkEl('div');
+        desk.style.cssText=`position:absolute;left:${fx}px;bottom:0;
+          width:80px;height:20px;background:rgba(60,80,100,.25);
+          border-radius:4px 4px 0 0;border-top:2px solid rgba(100,140,180,.3)`;
+        W.appendChild(desk);
+      }
+    },
+    // Day 5: Warm Indian skyline — domed buildings, minarets
+    ()=>{
+      // Dome silhouettes
+      for(let dx=200;dx<WWIDTH-100;dx+=600+Math.random()*300){
+        const dome=mkEl('div');
+        dome.style.cssText=`position:absolute;left:${dx}px;bottom:0;
+          width:80px;height:100px;opacity:.18;
+          background:radial-gradient(ellipse at 50% 100%,#3a2010,transparent);
+          border-radius:50% 50% 0 0;border:1px solid rgba(200,120,40,.3)`;
+        W.appendChild(dome);
+      }
+      // Warm halos in sky
+      for(let hx=0;hx<3;hx++){
+        const halo=mkEl('div');
+        halo.style.cssText=`position:absolute;left:${500+hx*1600}px;bottom:${40+hx*20}%;
+          width:200px;height:80px;border-radius:50%;
+          background:radial-gradient(ellipse,rgba(255,140,0,.15),transparent);
+          pointer-events:none;filter:blur(20px)`;
+        W.appendChild(halo);
+      }
+    },
+    // Day 6: Vibrant banners, celebration flags
+    ()=>{
+      const flagColors=['#ff40cc','#aa00ff','#ff8800','#00c853','#00e5ff'];
+      for(let fx=200;fx<WWIDTH-100;fx+=300+Math.random()*200){
+        const flag=mkEl('div');
+        const fc=flagColors[Math.floor(Math.random()*flagColors.length)];
+        flag.style.cssText=`position:absolute;left:${fx}px;bottom:${50+Math.random()*80}px;
+          width:20px;height:28px;
+          background:${fc};opacity:.45;clip-path:polygon(0 0,100% 15%,100% 85%,0 100%);
+          animation:sBob ${1.5+Math.random()*2}s ease-in-out infinite alternate`;
+        W.appendChild(flag);
+      }
+    },
+    // Day 7: Storm lightning, red alert lines
+    ()=>{
+      // Red warning bars
+      for(let rx=0;rx<WWIDTH;rx+=600){
+        const bar=mkEl('div');
+        bar.style.cssText=`position:absolute;left:${rx}px;bottom:0;
+          width:2px;height:${80+Math.random()*200}px;
+          background:linear-gradient(180deg,rgba(255,40,20,.5),transparent);
+          animation:antBlink ${0.5+Math.random()*.5}s ease-in-out infinite`;
+        W.appendChild(bar);
+      }
+      // Thundercloud silhouettes
+      for(let cx=300;cx<WWIDTH-100;cx+=800+Math.random()*400){
+        const cloud=mkEl('div');
+        cloud.style.cssText=`position:absolute;left:${cx}px;bottom:${50+Math.random()*25}%;
+          width:120px;height:50px;border-radius:50%;
+          background:rgba(60,0,0,.4);filter:blur(8px);pointer-events:none`;
+        W.appendChild(cloud);
+      }
+    },
+    // Day 8: Neon grid lines, digital rain effect
+    ()=>{
+      for(let gx=0;gx<WWIDTH;gx+=100){
+        const vl=mkEl('div');
+        vl.style.cssText=`position:absolute;left:${gx}px;bottom:0;
+          width:1px;height:${30+Math.random()*150}px;
+          background:linear-gradient(180deg,rgba(0,220,210,.15),transparent)`;
+        W.appendChild(vl);
+      }
+      // Floating data text
+      const chars=['01','10','BCG','GRE','SRV','ENV','OFC'];
+      for(let tx=150;tx<WWIDTH-100;tx+=400+Math.random()*300){
+        const dt=mkEl('div');
+        dt.style.cssText=`position:absolute;left:${tx}px;bottom:${40+Math.random()*150}px;
+          font-family:Orbitron,monospace;font-size:10px;color:rgba(0,220,210,.35);
+          letter-spacing:.1em;animation:antBlink ${1+Math.random()*2}s ease-in-out infinite;
+          pointer-events:none`;
+        dt.textContent=chars[Math.floor(Math.random()*chars.length)];
+        W.appendChild(dt);
+      }
+    },
+    // Day 9: Trees, solar panels, wind turbines
+    ()=>{
+      for(let tx=150;tx<WWIDTH-100;tx+=250+Math.random()*200){
+        const tree=mkEl('div');
+        const th=40+Math.random()*50;
+        tree.style.cssText=`position:absolute;left:${tx}px;bottom:0;width:24px;height:${th}px;opacity:.45`;
+        tree.innerHTML=`<div style="position:absolute;bottom:0;left:10px;width:4px;height:${th*.6}px;background:#3a2008;border-radius:2px"></div>
+          <div style="position:absolute;bottom:${th*.4}px;left:0;width:24px;height:${th*.7}px;background:radial-gradient(ellipse,#1a7010,#0d4008);border-radius:50% 50% 30% 30%"></div>`;
+        W.appendChild(tree);
+      }
+      // Solar panel glints
+      for(let sx=300;sx<WWIDTH-100;sx+=700+Math.random()*300){
+        const panel=mkEl('div');
+        panel.style.cssText=`position:absolute;left:${sx}px;bottom:0;
+          width:60px;height:15px;background:rgba(0,150,200,.3);
+          border:1px solid rgba(0,200,220,.4);transform:rotate(-15deg);transform-origin:bottom left;
+          box-shadow:0 0 8px rgba(0,200,220,.2)`;
+        W.appendChild(panel);
+      }
+    },
+    // Day 10: Stars, trophies, celebration arches
+    ()=>{
+      const trophyPositions=[400,1200,2000,2800,3600,4400];
+      trophyPositions.forEach(tx=>{
+        const tr=mkEl('div');
+        tr.style.cssText=`position:absolute;left:${tx}px;bottom:${30+Math.random()*60}px;
+          font-size:30px;opacity:.2;animation:sBob ${2+Math.random()}s ease-in-out infinite alternate;
+          filter:drop-shadow(0 0 12px rgba(255,200,0,.5));pointer-events:none`;
+        tr.textContent='🏆';W.appendChild(tr);
+      });
+      // Golden arches/gateways
+      for(let ax=800;ax<WWIDTH-100;ax+=1400){
+        const arch=mkEl('div');
+        arch.style.cssText=`position:absolute;left:${ax}px;bottom:0;width:80px;height:120px;
+          border:2px solid rgba(255,200,0,.2);border-bottom:none;border-radius:40px 40px 0 0;opacity:.3`;
+        W.appendChild(arch);
+      }
+    },
+  ];
+  if(decors[dayIdx]) decors[dayIdx]();
+}
+
+function buildWorld(){
+  const W=document.getElementById('world');W.innerHTML='';interactables=[];
+  const dayIdx=curQIdx||0;
+  const lv=LEVELS[dayIdx];
+
+  // Set active platform and item data for this day
+  platforms=DAY_PLATFORMS[dayIdx];
+  gemDefs=DAY_ITEMS[dayIdx];
+  itemsRequired=gemDefs.length;
+  gemsCollected=0;
+  questionUnlocked=false;
+
+  const theme=DAY_THEMES[dayIdx];
+  const city=CITIES[dayIdx];
+
+  // Apply sky theme class + city sky override
+  const skyEl=document.getElementById('sky');
+  skyEl.className='d'+(dayIdx+1);
+  // Use city-specific sky gradient
+  if(city&&city.sky) skyEl.style.background=city.sky;
+  // Clear old nebulas
+  skyEl.querySelectorAll('.nebula').forEach(n=>n.remove());
+  // Add day-specific nebula blobs
+  const nebulaConfigs=[
+    [{c:'rgba(80,40,0,.5)',l:'20%',t:'15%',w:'350px',h:'180px'},{c:'rgba(40,0,80,.4)',l:'65%',t:'8%',w:'280px',h:'150px'}],
+    [{c:'rgba(0,80,160,.6)',l:'10%',t:'10%',w:'300px',h:'160px'},{c:'rgba(0,60,120,.4)',l:'70%',t:'5%',w:'250px',h:'130px'}],
+    [{c:'rgba(100,0,150,.6)',l:'15%',t:'12%',w:'320px',h:'170px'},{c:'rgba(150,30,80,.4)',l:'60%',t:'6%',w:'280px',h:'140px'}],
+    [{c:'rgba(40,60,100,.5)',l:'25%',t:'10%',w:'300px',h:'140px'},{c:'rgba(60,80,120,.35)',l:'68%',t:'8%',w:'240px',h:'120px'}],
+    [{c:'rgba(120,60,0,.55)',l:'18%',t:'14%',w:'340px',h:'160px'},{c:'rgba(80,30,0,.4)',l:'62%',t:'5%',w:'260px',h:'130px'}],
+    [{c:'rgba(120,0,100,.6)',l:'12%',t:'10%',w:'310px',h:'160px'},{c:'rgba(80,0,120,.45)',l:'66%',t:'6%',w:'270px',h:'140px'}],
+    [{c:'rgba(120,0,0,.6)',l:'20%',t:'12%',w:'300px',h:'150px'},{c:'rgba(80,10,0,.4)',l:'65%',t:'5%',w:'250px',h:'120px'}],
+    [{c:'rgba(0,100,120,.6)',l:'15%',t:'10%',w:'290px',h:'150px'},{c:'rgba(0,80,100,.4)',l:'68%',t:'6%',w:'260px',h:'130px'}],
+    [{c:'rgba(0,100,20,.6)',l:'20%',t:'14%',w:'320px',h:'160px'},{c:'rgba(0,80,10,.4)',l:'64%',t:'6%',w:'260px',h:'130px'}],
+    [{c:'rgba(80,0,120,.6)',l:'18%',t:'10%',w:'330px',h:'170px'},{c:'rgba(120,60,0,.45)',l:'62%',t:'5%',w:'280px',h:'140px'}],
+  ];
+  const cityNebulas=city.nebulas||nebulaConfigs[dayIdx]||[];
+  cityNebulas.forEach(nc=>{
+    const neb=mkEl('div','nebula');
+    neb.style.cssText=`background:${nc.c};left:${nc.l};top:${nc.t};width:${nc.w};height:${nc.h}`;
+    skyEl.appendChild(neb);
+  });
+
+  // Apply ground theme from city data
+  document.getElementById('gnd-grass').style.background=city.groundGrass||theme.grass;
+  const _rc=city.rootCol||theme.rootCol;document.getElementById('gnd-grass').style.boxShadow='0 -2px 8px '+_rc.replace('.5)','.4)')+',0 2px 0 rgba(0,0,0,.5)';
+  document.getElementById('gnd-soil').style.background=city.groundSoil||theme.soil;
+  document.getElementById('gnd-root').style.background=`linear-gradient(90deg,transparent,${city.rootCol||theme.rootCol},transparent)`;
+
+  // Clouds — themed emoji & density
+  const cityCloudEmojis=city.clouds&&city.clouds[0]||['☁️','⛅'];
+  const cEmoji=cityCloudEmojis;
+  for(let i=0;i<5;i++){
+    const cl=mkEl('div','dcloud');cl.textContent=cEmoji[i%cEmoji.length];
+    cl.style.cssText=`left:${180+i*510+Math.random()*130}px;bottom:${42+Math.random()*30}%;--cd:${4+Math.random()*8}s`;
+    W.appendChild(cl);
+  }
+
+// ── City skyline renderer — uses makeThemedBuilding for themed buildings ──
+let _svgIdCounter = 0;
+function buildCitySkyline(W, dayIdx){
+  const theme = DAY_THEMES[dayIdx] || DAY_THEMES[0];
+  const city  = CITIES[dayIdx]    || CITIES[0];
+  // Tile buildings across the full world width
+  let bx = 40; let variant = 0;
+  while(bx < WWIDTH - 40){
+    const h = 80 + Math.floor(Math.random() * 200);
+    const w = 34 + Math.floor(Math.random() * 60);
+    W.appendChild(makeThemedBuilding(bx, h, w, theme, variant++));
+    bx += w + 50 + Math.floor(Math.random() * 110);
+  }
+  // Day-specific decorative elements
+  if(typeof makeDayDecor === 'function') makeDayDecor(W, dayIdx, theme);
+}
+
+  // City-specific SVG skyline
+  buildCitySkyline(W, dayIdx);
+
+  // City name label — top left of world
+  const cityNameEl=mkEl('div');
+  // city already declared above
+  cityNameEl.style.cssText=`position:absolute;left:80px;top:clamp(60px,8vh,80px);
+    font-family:Orbitron,monospace;font-weight:900;letter-spacing:.12em;pointer-events:none;
+    font-size:clamp(10px,1.4vw,14px);opacity:.55;
+    color:${theme.rootCol.replace('.5)','.85)')};
+    text-shadow:0 0 20px ${theme.rootCol.replace('.5)','.5)')}`;
+  cityNameEl.innerHTML=`${city.name} <span style="opacity:.5;font-size:.75em">${city.country}</span>`;
+  W.appendChild(cityNameEl);
+
+  // Floating platforms — color-themed per day
+  const platColors=[
+    {top:'#5aaa3a',mid:'#2d6020',bot:'#0d2008',border:'#5aaa3a'}, // D1 green
+    {top:'#00aacc',mid:'#006080',bot:'#003040',border:'#00ccee'}, // D2 blue
+    {top:'#aa44cc',mid:'#6a1a80',bot:'#2d0a40',border:'#cc66ee'}, // D3 purple
+    {top:'#8899aa',mid:'#445566',bot:'#1a2233',border:'#aabbcc'}, // D4 steel
+    {top:'#cc8833',mid:'#7a4a10',bot:'#301a04',border:'#ddaa55'}, // D5 amber
+    {top:'#cc44aa',mid:'#801a6a',bot:'#2d0a30',border:'#ee66cc'}, // D6 magenta
+    {top:'#cc3322',mid:'#7a1010',bot:'#300404',border:'#ee5544'}, // D7 red
+    {top:'#00aaaa',mid:'#006060',bot:'#003030',border:'#00cccc'}, // D8 cyan
+    {top:'#33aa22',mid:'#1a6010',bot:'#083008',border:'#55cc33'}, // D9 green
+    {top:'#ccaa00',mid:'#806600',bot:'#302400',border:'#eedd22'}, // D10 gold
+  ];
+  const pc=platColors[dayIdx]||platColors[0];
+  const cityPlatTop=city.platTop||pc.top;
+  const cityPlatMid=city.platMid||pc.mid;
+  const cityPlatBot=city.platBot||pc.bot;
+  platforms.forEach(pd=>{
+    const fp=mkEl('div','plf');
+    fp.style.cssText=`left:${pd.x}px;bottom:${pd.y}px;width:${pd.w}px;
+      background:linear-gradient(180deg,${cityPlatMid} 0%,${cityPlatMid} 50%,${cityPlatBot} 100%);
+      border-top:3px solid ${cityPlatTop};border-bottom:2px solid ${cityPlatBot};
+      box-shadow:0 6px 20px rgba(0,0,0,.7),0 2px 0 ${cityPlatTop}80,inset 0 1px 0 rgba(255,255,255,.15)`;
+    W.appendChild(fp);
+  });
+
+  // Path markers removed
+
+  // Collectible items along the path
+  gemElements=[];
+  gemDefs.forEach((gd,gi)=>{
+    const gEl=mkEl('div','gem');
+    gEl.style.cssText=`left:${gd.x}px;bottom:${gd.yAboveGrass}px;--gc:${gd.c};--gf:${1.6+gi*.2}s`;
+    gEl.innerHTML=`<div class="gem-inner">${gd.e}</div><div class="gem-lbl">${gd.label||''}</div>`;
+    W.appendChild(gEl);
+    gemElements.push({el:gEl,x:gd.x+17,yAboveGrass:gd.yAboveGrass,collected:false,e:gd.e,c:gd.c,label:gd.label});
+  });
+
+  // THE QUESTION BLOCK — always interactive each session
+  // Appearance is driven by session state (questionUnlocked), not localStorage
+  const bl=BLOCKS[dayIdx];
+
+  const cb=mkEl('div','cblock');
+  cb.id='end-block';
+  cb.innerHTML='<span class="qlbl">?</span>';
+  // Start locked (grey) — unlockQuestionBlock() will make it glow
+  cb.style.cssText=`left:${bl.x}px;bottom:${bl.y}px;filter:grayscale(1) brightness(.45);transform:scale(.88);transition:all .6s cubic-bezier(.34,1.56,.64,1)`;
+  W.appendChild(cb);
+  // Always add to interactables — session state gates it internally
+  interactables.push({x:bl.x+28,el:cb,done:false,qi:dayIdx,isGoal:false,isQuestion:true});
+
+  // Day segment label
+  const dayLbl=mkEl('div');
+  dayLbl.style.cssText=`position:absolute;left:120px;bottom:8px;font-family:Orbitron,monospace;font-size:8px;color:${lv.c};letter-spacing:.1em;opacity:.7;font-weight:700`;
+  dayLbl.textContent=`DAY ${dayIdx+1} · ${lv.n}`;
+  W.appendChild(dayLbl);
+
+  // START flag
+  const startFlag=mkEl('div');
+  startFlag.style.cssText=`position:absolute;left:90px;bottom:0;text-align:center`;
+  startFlag.innerHTML=`<div style="width:5px;height:70px;background:linear-gradient(180deg,#aaa,#555);margin:0 auto;border-radius:3px"></div><div style="font-family:Orbitron,monospace;font-size:6px;color:rgba(255,255,255,.5);letter-spacing:.08em;margin-top:3px">START</div>`;
+  W.appendChild(startFlag);
+
+  // END / question zone — subtle ground glow only, no border line
+  const endZone=mkEl('div');
+  endZone.style.cssText=`position:absolute;left:${bl.x-60}px;bottom:0;right:0;height:40px;
+    background:linear-gradient(90deg,transparent,rgba(255,215,0,.08));
+    pointer-events:none`;
+  W.appendChild(endZone);
+
+  // Goal celebration zone after block
+  const goal=mkEl('div','goalz');
+  goal.style.cssText=`left:${bl.x+200}px`;
+  goal.innerHTML='<div class="gring"></div><div class="gcastle">🏁</div><div class="glbl ob">FINISH</div>';
+  W.appendChild(goal);
+  interactables.push({x:bl.x+260,el:goal,done:false,qi:-1,isGoal:true});
+
+  updateHUD();
+}
+
+// ═══════════════════════════════════
+// GAME LOOP
+// ═══════════════════════════════════
+const SPD=7;            // horizontal speed px/frame (increased for snappier feel)
+const JUMP_V=-16;       // jump velocity (negative = up)
+const GRAVITY=0.75;     // gravity per frame
+const FRICTION=0.72;    // deceleration (lower = stops faster, less slide)
+let vx=0;               // horizontal velocity
+
+function loop(ts){
+  if(!gameRunning)return;
+  const dt=Math.min(ts-lastT,32);lastT=ts; // cap at 32ms (~30fps min) for consistency
+  update(dt);render();requestAnimationFrame(loop);
+}
+function update(dt){
+  if(qOpen)return;
+  const factor=dt/16; // normalize to 60fps
+
+  // ── Horizontal movement — instant full speed, fast stop ──
+  let mv=false;
+  if(keys.l&&px>60){ vx=-SPD; mv=true; }
+  else if(keys.r&&px<WWIDTH-80){ vx=SPD; mv=true; }
+  else{ vx*=FRICTION; if(Math.abs(vx)<0.3)vx=0; }
+  px+=vx*factor;
+  px=Math.max(60,Math.min(WWIDTH-80,px));
+  mv=Math.abs(vx)>0.3;
+
+  // ── Jump ──
+  if(keys.u&&onGround){
+    pvy=JUMP_V;
+    onGround=false;
+    document.getElementById('player').classList.add('jump-up');
+    SFX.jump();
+  }
+  // Hold jump for higher arc
+  if(keys.u&&!onGround&&pvy<0) pvy-=0.3*factor; // extra boost while holding
+
+  // ── Gravity ──
+  pvy+=GRAVITY*factor;
+  py-=pvy*factor;
+
+  // ── Platform collision ──
+  let groundLevel=0;
+  if(pvy>0){ // only when falling
+    for(const pl of platforms){
+      if(px+20>pl.x&&px-20<pl.x+pl.w){
+        // Was above platform last frame, now at or below it
+        const wasAbove=py+pvy*factor>=pl.y;
+        if(wasAbove&&py<=pl.y){
+          groundLevel=pl.y; break;
+        }
+      }
+    }
+  }
+  // ── Ceiling (bottom of blocks) ── head bump
+  if(pvy<0){
+    const bl=BLOCKS[curQIdx];
+    if(bl){
+      const blockBottom=bl.y+56; // block height ~56px
+      if(px>bl.x-20&&px<bl.x+60&&py+96>blockBottom&&py+96<blockBottom+30){
+        // head hit block bottom — stop upward movement
+        pvy=0.5; // gentle bounce down
+      }
+    }
+  }
+
+  // ── Ground clamp ──
+  if(py<=groundLevel){
+    if(!onGround){ onGround=true; landFX(); }
+    py=groundLevel; pvy=0;
+    document.getElementById('player').classList.remove('jump-up');
+  }
+  const maxH=window.innerHeight-GROUND-120;
+  if(py>maxH){ py=maxH; pvy=Math.max(0,pvy); }
+
+  const pe=document.getElementById('player');
+  pe.style.bottom=(GROUND+py)+'px';
+  if(mv){ pe.classList.add('walk'); dustT+=dt; if(onGround&&dustT>60){dustT=0;spawnDust();SFX.step();} }
+  else{ pe.classList.remove('walk'); dustT=0; }
+  pe.style.transform=keys.l?'scaleX(-1)':'scaleX(1)';
+
+  // Block interaction (world-space)
+  interactables.forEach(item=>{
+    if(item.done)return;
+    const near=Math.abs(px-item.x)<72;
+    if(!near)return;
+    if(item.isGoal){
+      item.done=true;doGoal();return;
+    }
+    if(item.isQuestion){
+      if(!questionUnlocked){
+        // Not ready — flash block and warn, but let player move freely
+        const blockEl=document.getElementById('end-block');
+        if(blockEl&&!blockEl._shaking){
+          blockEl._shaking=true;
+          blockEl.style.animation='blockBump .3s ease';
+          setTimeout(()=>{blockEl.style.animation='blockPulse .8s ease-in-out infinite';blockEl._shaking=false;},350);
+        }
+        if(!item._warned){
+          item._warned=true;
+          const need=itemsRequired-gemsCollected;
+          showHUDWarning('📦 ' + need + ' ITEM' + (need===1?'':'S') + ' LEFT TO COLLECT!');
+          setTimeout(()=>{item._warned=false;},2500);
+        }
+        return; // no bounce — player can walk past freely
+      }
+      // Unlocked — trigger question
+      item.done=true;
+      doQ(item.qi,item.el);
+    }
+  });
+
+  // Item collection — py vs gem.yAboveGrass
+  gemElements.forEach(gem=>{
+    if(!gem.collected&&Math.abs(px-gem.x)<40&&Math.abs(py-gem.yAboveGrass)<50){
+      gem.collected=true;gem.el.classList.add('collected');gemsCollected++;
+      collectGemFX(gem);setTimeout(()=>gem.el.remove(),500);
+      // Check if all items now collected → unlock question block
+      if(gemsCollected>=itemsRequired&&!questionUnlocked){
+        questionUnlocked=true;unlockQuestionBlock();SFX.unlock();
+        setTimeout(()=>showHUDWarning('🎯 BLOCK UNLOCKED — WALK INTO IT!', true), 600);
+      }
+    }
+  });
+
+  // Speed lines
+  if(mv&&onGround){speedLineTimer+=dt;if(speedLineTimer>55){speedLineTimer=0;spawnSpeedLine();}}
+  else speedLineTimer=0;
+
+  const pct=Math.min(px/(WWIDTH-80),1);
+  document.getElementById('mmf').style.width=(pct*100)+'%';
+  document.getElementById('mmh').style.left=(pct*100)+'%';
+}
+function render(){
+  const vw=window.innerWidth;
+  // World scrolls so hero stays at 40% from left (nice action cam feel)
+  const sx=Math.max(0,Math.min(px-vw*0.4,WWIDTH-vw));
+  document.getElementById('world').style.transform=`translateX(-${sx}px)`;
+}
+function landFX(){
+  SFX.land();
+  const pe=document.getElementById('player');
+  for(let i=0;i<6;i++)spawnSpark(pe);
+}
+function spawnDust(){
+  const pe=document.getElementById('player'),d=mkEl('div','dust');
+  const r=pe.getBoundingClientRect();
+  d.style.cssText=`position:fixed;left:${r.left+Math.random()*50-5}px;bottom:${window.innerHeight-r.bottom+3}px;width:12px;height:12px`;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),550);
+}
+function spawnSpark(pe){
+  const sp=mkEl('div','spark'),r=pe.getBoundingClientRect();
+  const a=Math.random()*Math.PI,dist=25+Math.random()*35;
+  const c=['#00c853','#FFD700','#FF3D71','#00e676','#ffffff'][~~(Math.random()*5)];
+  sp.style.cssText=`position:fixed;left:${r.left+28}px;top:${r.bottom-10}px;background:${c};box-shadow:0 0 4px ${c};--sx:${Math.cos(a)*dist}px;--sy:${-Math.sin(a)*dist}px;--sd:${.28+Math.random()*.24}s`;
+  document.body.appendChild(sp);setTimeout(()=>sp.remove(),650);
+}
+
+function unlockQuestionBlock(){
+  const cb=document.getElementById('end-block');
+  if(!cb)return;
+  // Animate into gold glowing state
+  cb.style.filter='none';
+  cb.style.transform='scale(1.05)';
+  cb.style.transition='all .5s cubic-bezier(.34,1.56,.64,1)';
+  cb.style.boxShadow='0 0 40px rgba(255,215,0,.9),0 0 80px rgba(255,215,0,.4),0 8px 0 #8B5500';
+  cb.style.animation='blockPulse .8s ease-in-out infinite';
+  cb.innerHTML='<span class="qlbl" style="font-size:1.4rem">?</span>';
+  // Persistent HUD message — stays until block is hit
+  showHUDWarning('🎯 ALL COLLECTED! WALK INTO THE BLOCK!');
+  // Big celebration pop
+  bigPop('🎯 ALL COLLECTED!','#00c853');
+  spawnConfetti();
+}
+
+function collectGemFX(gem){
+  SFX.collect();
+  const pe=document.getElementById('player'),r=pe.getBoundingClientRect();
+  const pop=mkEl('div','gem-pop');
+  pop.innerHTML=`${gem.e}<span style="font-size:.55rem;font-family:Orbitron,monospace;color:#fff;display:block;margin-top:2px;letter-spacing:.06em">${gem.label||''}</span>`;
+  pop.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/3}px;color:${gem.c};filter:drop-shadow(0 0 8px ${gem.c});text-align:center;line-height:1`;
+  document.body.appendChild(pop);setTimeout(()=>pop.remove(),900);
+  updateHUD(); // refresh item counter
+  // mini sparks in gem color
+  for(let i=0;i<5;i++){
+    const sp=mkEl('div','spark');
+    const a=Math.random()*Math.PI*2,dist=20+Math.random()*30;
+    sp.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${gem.c};box-shadow:0 0 6px ${gem.c};--sx:${Math.cos(a)*dist}px;--sy:${Math.sin(a)*dist}px;--sd:${.25+Math.random()*.2}s`;
+    document.body.appendChild(sp);setTimeout(()=>sp.remove(),600);
+  }
+  updateHUD();
+}
+
+function spawnSpeedLine(){
+  const pe=document.getElementById('player'),r=pe.getBoundingClientRect();
+  const sl=mkEl('div','speedline');
+  const w=30+Math.random()*50;
+  sl.style.cssText=`left:${r.left-w-(keys.r?10:0)}px;top:${r.top+20+Math.random()*40}px;width:${w}px`;
+  document.body.appendChild(sl);setTimeout(()=>sl.remove(),300);
+}
+
+// ═══════════════════════════════════
+// QUESTION SYSTEM
+// ═══════════════════════════════════
+function doQ(qi,el){
+  if(qi<0||qi>=QS.length)return;
+  SFX.blockHit();
+  // Clear HUD warning
+  const toast=document.getElementById('hud-toast');
+  if(toast){toast.style.opacity='0';}
+  curQIdx=qi;const q=QS[qi],lv=LEVELS[qi];
+  gameRunning=false;qOpen=true;selOpt=null;syAnswered=false;syElig=false;
+  el.classList.add('hit');
+  coinBurst(el);
+  shockWave(el);
+  document.getElementById('qbadge').textContent=`MISSION ${qi+1} · ${lv.n}`;
+  document.getElementById('qbadge').style.background=lv.c;
+  document.getElementById('qscene').textContent='📡 '+q.scene;
+  document.getElementById('qtext').textContent=q.q;
+  const ch=document.getElementById('qchoices');ch.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='qopt';
+    b.innerHTML=`<span class="oltr">${String.fromCharCode(65+i)}</span><span>${o}</span>`;
+    b.onclick=()=>pickOpt(b,i);ch.appendChild(b);
+  });
+  document.getElementById('qsub').disabled=true;
+  document.getElementById('qsub').style.display='block';
+  document.getElementById('sywrap').style.display='none';
+  document.getElementById('sy-g').style.display='none';
+  document.getElementById('sy-b').style.display='none';
+  document.getElementById('sycont').style.display='none';
+  document.querySelectorAll('.sybtn').forEach(b=>b.disabled=false);
+  document.getElementById('qov').classList.add('show');
+}
+function pickOpt(btn,idx){
+  document.querySelectorAll('.qopt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');selOpt=idx;
+  document.getElementById('qsub').disabled=false;
+}
+function lockAns(){
+  if(selOpt===null)return;
+  document.querySelectorAll('.qopt').forEach(b=>b.classList.add('locked'));
+  document.getElementById('qsub').style.display='none';
+  document.getElementById('sywrap').style.display='block';
+  document.getElementById('sywrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function syYes(){syAnswered=true;syElig=true;document.getElementById('sy-g').style.display='block';document.getElementById('sy-b').style.display='none';document.getElementById('sycont').style.display='block';document.querySelectorAll('.sybtn').forEach(b=>b.disabled=true)}
+function syNo(){syAnswered=true;syElig=false;document.getElementById('sy-b').style.display='block';document.getElementById('sy-g').style.display='none';document.getElementById('sycont').style.display='block';document.querySelectorAll('.sybtn').forEach(b=>b.disabled=true)}
+function submitFinal(){
+  if(!syAnswered){showHUDWarning('⚠ Please answer the question first!');return}
+  const q=QS[curQIdx],day=curQIdx+1;
+  sessionAnswered=true; // mark answered this session
+  sD(pemail,day,100,selOpt,syElig);
+  aR({name:pname,email:pemail,day,seg:q.seg,selIdx:selOpt,selText:q.opts[selOpt],surveyElig:syElig,ts:new Date().toISOString(),tsIST:getIST().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})});
+  const pd=gP(pemail)||{total:0,days:{}};
+  coins=Object.keys(pd.days||{}).length;updateHUD();
+  document.getElementById('qov').classList.remove('show');qOpen=false;
+  SFX.submit();spawnConfetti();bigPop('📡 ANSWER LOCKED!','#00c853');
+  // After answering, go straight to finale — no need to run to the flag
+  setTimeout(()=>{
+    vx=0;gameRunning=false;
+    const dayNum=curQIdx+1;
+    if(dayNum===5){
+      showDay10Finale();
+    } else {
+      document.getElementById('crname').textContent=pname;
+      document.getElementById('crsub').textContent=`DAY ${dayNum} · ANSWER RECORDED`;
+      document.getElementById('crscore').textContent=dayNum<5?`COME BACK TOMORROW FOR DAY ${dayNum+1}!`:'ALL 5 MISSIONS COMPLETE!';
+      document.getElementById('crdate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase();
+      // Update buttons for test mode
+      const btns2=document.querySelector('.rwrap>div:last-child');
+      if(btns2){
+        btns2.innerHTML=`<button class="btn btn-g" style="flex:1;min-width:130px"
+          onclick="showDayPicker()">⊞ MY MISSIONS</button>`;
+      }
+      showSc('sres');
+    }
+  },2200);
+}
+function doGoal(){
+  const dayNum=curQIdx+1;
+  if(!sessionAnswered&&gemsCollected<itemsRequired){
+    showHUDWarning('📦 COLLECT ALL ' + itemsRequired + ' ITEMS FIRST!');
+    return;
+  }
+  if(!sessionAnswered){
+    showHUDWarning('🎯 HIT THE ? BLOCK FIRST!');
+    return;
+  }
+  // Already answered — this is the visual finish confirmation
+  // submitFinal() already shows the finale, so this is just extra confetti
+  gameRunning=false;spawnConfetti();
+}
+
+function showHUDWarning(msg, persist){
+  // Non-blocking toast — game keeps running
+  let toast=document.getElementById('hud-toast');
+  if(!toast){
+    toast=mkEl('div');
+    toast.id='hud-toast';
+    toast.style.cssText=[
+      'position:fixed','top:62px','left:50%','transform:translateX(-50%) scale(.9)',
+      'z-index:60','font-family:Orbitron,monospace','font-weight:900',
+      'font-size:clamp(9px,1.5vw,11px)','letter-spacing:.08em',
+      'padding:8px 20px','border-radius:50px',
+      'background:rgba(2,6,20,.96)','border:2px solid var(--gold)',
+      'color:var(--gold)','box-shadow:0 0 16px rgba(255,215,0,.45)',
+      'pointer-events:none','white-space:nowrap',
+      'transition:opacity .35s,transform .35s',
+      'opacity:0'
+    ].join(';');
+    document.body.appendChild(toast);
+    // trigger reflow for transition
+    toast.getBoundingClientRect();
+  }
+  toast.textContent=msg;
+  toast.style.opacity='1';
+  toast.style.transform='translateX(-50%) scale(1)';
+  clearTimeout(toast._t);
+  if(!persist){
+    toast._t=setTimeout(()=>{
+      toast.style.opacity='0';
+      toast.style.transform='translateX(-50%) scale(.9)';
+    },2200);
+  }
+}
+
+// Keep showBlockedMsg for Day 10 finale only
+function showBlockedMsg(title, body, color){
+  let overlay=document.getElementById('blocked-overlay');
+  if(!overlay){
+    overlay=mkEl('div'); overlay.id='blocked-overlay';
+    overlay.style.cssText='position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,4,12,.85);backdrop-filter:blur(12px)';
+    document.body.appendChild(overlay);
+  }
+  overlay.innerHTML=`
+    <div style="background:#04091e;border:2px solid ${color};border-radius:20px;padding:clamp(22px,5vh,38px) clamp(18px,5vw,34px);max-width:min(460px,92vw);width:100%;text-align:center;box-shadow:0 0 60px ${color}40;animation:cardIn .5s cubic-bezier(.34,1.56,.64,1)">
+      <div style="font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:12px">🦸‍♀️</div>
+      <div style="font-family:Orbitron,monospace;font-size:clamp(10px,1.8vw,14px);color:${color};font-weight:900;letter-spacing:.08em;margin-bottom:12px">${title}</div>
+      <div style="font-size:clamp(12px,1.6vw,15px);color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:22px">${body}</div>
+      <button onclick="document.getElementById('blocked-overlay').remove();gameRunning=true;lastT=performance.now();requestAnimationFrame(loop);"
+        style="padding:11px 26px;background:linear-gradient(135deg,${color},${color}99);border:none;border-radius:50px;font-family:Orbitron,monospace;font-size:clamp(8px,1.3vw,10px);color:#000;font-weight:900;cursor:pointer;letter-spacing:.08em">
+        ← GO BACK
+      </button>
+    </div>`;
+  overlay.style.display='flex';
+  gameRunning=false;
+}
+
+function showDay10Finale(){
+  SFX.finale();
+  showSc('sres');
+  spawnConfetti();
+  const card=document.querySelector('.ccard');
+  if(!card)return;
+
+  // Rotating hype quotes
+  const quotes=[
+    "5 days. 5 missions. Zero excuses. Pure legend.",
+    "You powered through every challenge — and didn't stop once.",
+    "The office never knew what hit it. You did.",
+    "One BCG Super Human. Six missions. All done.",
+    "Every block smashed. Every item collected. Absolutely perfect.",
+    "The GRE Survey just met its biggest champion. That's you.",
+    "The whole GSD Hub bows to this Super Human energy.",
+    "You didn't just play the game — you owned it.",
+  ];
+  const quote=quotes[Math.floor(Math.random()*quotes.length)];
+
+  card.innerHTML=`
+    <div class="cshine"></div>
+
+    <!-- Hero burst -->
+    <div style="position:relative;margin:0 auto .6rem;display:inline-block">
+      <div style="font-size:clamp(4rem,9vw,6rem);animation:bBob 1.2s ease-in-out infinite alternate;
+        filter:drop-shadow(0 0 30px rgba(0,200,83,.9)) drop-shadow(0 0 60px rgba(255,215,0,.4));
+        display:block;line-height:1">🦸‍♀️</div>
+    </div>
+
+    <!-- Name -->
+    <div style="font-family:'Orbitron',monospace;font-size:.3rem;color:rgba(0,200,83,.45);
+      letter-spacing:.2em;font-weight:700;margin-bottom:.3rem">BCG SUPER HUMAN OF THE YEAR</div>
+    <div style="font-family:'Orbitron',monospace;font-size:clamp(1.3rem,4vw,2.2rem);
+      color:var(--g);font-weight:900;letter-spacing:.05em;
+      text-shadow:0 0 30px rgba(0,200,83,.8),0 0 60px rgba(0,200,83,.3);
+      margin-bottom:.2rem">${pname.toUpperCase()}</div>
+
+    <div class="cline"></div>
+
+    <!-- Hype quote -->
+    <div style="font-size:clamp(13px,1.8vw,16px);color:rgba(255,255,255,.9);
+      font-weight:700;line-height:1.7;margin:.8rem 0;font-style:italic;
+      text-shadow:0 0 12px rgba(0,200,83,.2)">
+      &ldquo;${quote}&rdquo;
+    </div>
+
+
+
+    <div class="cline"></div>
+
+    <!-- Slack announcement box -->
+    <div style="background:linear-gradient(135deg,rgba(0,200,83,.12),rgba(255,215,0,.06));
+      border:1.5px solid rgba(0,200,83,.4);border-radius:14px;
+      padding:clamp(14px,2.5vh,22px) clamp(14px,3vw,22px);margin:.8rem 0;
+      box-shadow:0 0 20px rgba(0,200,83,.12)">
+      <div style="font-family:'Orbitron',monospace;font-size:clamp(10px,1.6vw,13px);
+        color:var(--gold);letter-spacing:.1em;font-weight:900;margin-bottom:10px">
+        📣 &nbsp;WATCH SLACK FOR RESULTS
+      </div>
+      <div style="font-size:clamp(12px,1.6vw,15px);color:rgba(255,255,255,.75);line-height:1.8;font-weight:600">
+        Your answers are in. The GRE team reviews every response.<br>
+        <span style="color:rgba(255,255,255,.95)">Daily winners get announced on the <span style="color:var(--gold);font-weight:900">GSD Hub Slack</span> channel.</span><br>
+        Stay tuned — your name might be next. 🏆
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="font-family:'Orbitron',monospace;font-size:.28rem;
+      color:rgba(255,255,255,.2);letter-spacing:.14em;margin-top:.5rem">
+      OFFICE QUEST 2026 &nbsp;·&nbsp; ALL 5 MISSIONS COMPLETE &nbsp;·&nbsp; GRE SURVEY CHAMPION
+    </div>`;
+
+  // Buttons — no scorecard, just play again
+  const btns=document.querySelector('.rwrap>div:last-child');
+  if(btns) btns.innerHTML='';
+}
+function restartFull(){px=80;py=0;pvy=0;vx=0;onGround=true;sessionAnswered=false;showSc('sw')}
+
+// ═══════════════════════════════════
+// HUD + BANNER
+// ═══════════════════════════════════
+function updateHUD(){
+  const lv=curQIdx!==null?LEVELS[curQIdx]:LEVELS[0];
+  document.getElementById('hlvl').textContent=`DAY ${(curQIdx||0)+1} ${lv.e}`;
+  const gemHud=document.getElementById('gem-hud');
+  if(!gemHud)return;
+  gemHud.innerHTML='';
+  // Show item progress: collected / required with icons
+  if(itemsRequired>0){
+    const pct=Math.min(gemsCollected/itemsRequired,1);
+    const allDone=gemsCollected>=itemsRequired;
+    // Progress text
+    const txt=document.createElement('span');
+    txt.style.cssText=`font-family:Orbitron,monospace;font-size:clamp(7px,1.1vw,9px);font-weight:900;color:${allDone?'#00c853':'var(--gold)'};letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 8px ${allDone?'rgba(0,200,83,.6)':'rgba(255,215,0,.5)'}`;
+    txt.textContent=allDone?`✅ ${gemsCollected}/${itemsRequired} UNLOCKED!`:`📦 ${gemsCollected}/${itemsRequired}`;
+    gemHud.appendChild(txt);
+    // Mini bar
+    const barWrap=document.createElement('div');
+    barWrap.style.cssText='width:60px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-left:4px';
+    const barFill=document.createElement('div');
+    barFill.style.cssText=`width:${pct*100}%;height:100%;border-radius:2px;background:${allDone?'#00c853':'var(--gold)'};transition:width .3s;box-shadow:0 0 4px ${allDone?'rgba(0,200,83,.6)':'rgba(255,215,0,.5)'}`;
+    barWrap.appendChild(barFill);gemHud.appendChild(barWrap);
+  }
+}
+function showLvlBanner(idx,cb){
+  const lv=LEVELS[idx],el=document.getElementById('lvb');
+  document.getElementById('lbhero').textContent=lv.e;
+  document.getElementById('lbworld').textContent=`MISSION ${idx+1} / 10`;
+  document.getElementById('lbname').textContent=lv.n;
+  document.getElementById('lbname').style.background=`linear-gradient(135deg,${lv.c},#FFD700)`;
+  document.getElementById('lbname').style.webkitBackgroundClip='text';
+  document.getElementById('lbname').style.webkitTextFillColor='transparent';
+  el.classList.add('show');
+  setTimeout(()=>{el.classList.remove('show');if(cb)cb()},2400);
+}
+
+// ═══════════════════════════════════
+// VFX
+// ═══════════════════════════════════
+function coinBurst(el){
+  const r=el.getBoundingClientRect();
+  for(let i=0;i<8;i++){
+    const c=mkEl('div','cburst');c.textContent='🪙';
+    c.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;--dur:${.55+Math.random()*.45}s;--dy:${20+~~(Math.random()*60)}px;--rot:${-180+~~(Math.random()*360)}deg`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),1200);
+  }
+// points popup removed
+}
+function shockWave(el){
+  const r=el.getBoundingClientRect();
+  const sw=mkEl('div','shockwave');
+  sw.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:60px;height:60px`;
+  document.body.appendChild(sw);setTimeout(()=>sw.remove(),600);
+}
+function bigPop(text,color){
+  SFX.celebrate();
+  const el=mkEl('div','bigpop');el.textContent=text;
+  el.style.cssText=`top:26%;left:50%;transform:translateX(-50%);color:${color}`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1000);
+}
+function spawnConfetti(){
+  SFX.celebrate();
+  const cols=['#00c853','#FFD700','#FF3D71','#00e5ff','#7c4dff','#fff','#00e676','#FFA500'];
+  for(let i=0;i<80;i++){
+    const c=mkEl('div','conf');
+    const w=3+~~(Math.random()*8),h=3+~~(Math.random()*8);
+    c.style.cssText=`left:${Math.random()*100}vw;width:${w}px;height:${h}px;border-radius:${Math.random()>.5?'50%':'2px'};background:${cols[~~(Math.random()*cols.length)]};--cd:${1.8+Math.random()*1.6}s;--cr:${-360+~~(Math.random()*720)}deg;animation-delay:${Math.random()*1.1}s;box-shadow:0 0 4px currentColor`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4500);
+  }
+}
+
+// ═══════════════════════════════════
+// SCORECARD
+// ═══════════════════════════════════
+function openScore(){prevScr=document.querySelector('.screen.active')?.id||'sw';showSc('ssc');if(pemail){document.getElementById('sc-email').value=pemail;lookupScore()}}
+function goBackScore(){TEST_MODE?showDayPicker():showSc(prevScr)}
+function lookupScore(){
+  const e=document.getElementById('sc-email').value.trim().toLowerCase();
+  if(!e||!e.includes('@')){document.getElementById('sc-result').innerHTML='<div style="color:rgba(0,200,83,.35);padding:14px;text-align:center;font-family:Orbitron">ENTER A VALID EMAIL</div>';return}
+  const d=gP(e);
+  if(!d){document.getElementById('sc-result').innerHTML='<div style="color:rgba(0,200,83,.25);padding:18px;text-align:center;font-family:Orbitron;font-size:11px">NO RECORDS FOUND. COMPLETE AT LEAST ONE MISSION FIRST.</div>';return}
+  const played=Object.keys(d.days||{}).length;
+  const acc=played>0?Math.round(Object.values(d.days||{}).filter(x=>x.pts>0).length/played*100):0;
+  const{active}=getCurDay();
+  let dHTML='';
+  for(let i=1;i<=6;i++){
+    const dd=d.days&&d.days[i],lv=LEVELS[i-1];
+    const lk=!TEST_MODE&&(active===null||i>active+1);
+    if(dd)dHTML+=`<div class="dcell done"><span class="dn">${lv.e}</span><span>M${i}</span><span>✓</span></div>`;
+    else if(lk)dHTML+=`<div class="dcell lk"><span class="dn">🔒</span><span>M${i}</span><span>—</span></div>`;
+    else dHTML+=`<div class="dcell miss"><span class="dn">—</span><span>M${i}</span><span>0pt</span></div>`;
+  }
+  const el=Object.values(d.days||{}).some(x=>x.elig);
+  document.getElementById('sc-result').innerHTML=`
+    <div class="pcard">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <div style="font-size:40px;filter:drop-shadow(0 0 16px rgba(0,200,83,.8))">🦸‍♀️</div>
+        <div>
+          <div style="font-family:'Orbitron',monospace;font-size:clamp(14px,2.5vw,18px);color:var(--g);font-weight:900">${esc(d.name)}</div>
+          <div style="font-size:10px;color:rgba(0,200,83,.35);font-family:'Orbitron',monospace;letter-spacing:.06em;margin-top:2px">${d.email}</div>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;display:flex;gap:7px;flex-wrap:wrap">
+        <span class="ob" style="background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.4);color:var(--gold);padding:5px 11px;border-radius:4px;font-size:7px;letter-spacing:.08em">🔥 ${d.streak||0}-DAY STREAK</span>
+        ${el?'<span style="background:rgba(0,200,83,.1);color:#80ffb0;border:1px solid rgba(0,200,83,.4);padding:5px 11px;border-radius:4px;font-weight:700;font-size:10px;font-family:Orbitron;letter-spacing:.06em">✅ SURVEY ELIGIBLE</span>':''}
+      </div>
+      <div class="sstats">
+        <div class="sbox"><span class="sval">${played}/5</span><span class="slbl">MISSIONS</span></div>
+        <div class="sbox"><span class="sval">${d.streak||0}</span><span class="slbl">STREAK</span></div>
+        <div class="sbox"><span class="sval">${el?'✅':'—'}</span><span class="slbl">ELIGIBLE</span></div>
+      </div>
+      <div style="font-size:7px;color:rgba(0,200,83,.35);text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-family:Orbitron;margin-bottom:8px">MISSION LOG</div>
+      <div class="dgrid">${dHTML}</div>
+    </div>`;
+}
+
+// ═══════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════
+function showAdmLogin(){showSc('sadl')}
+function admLogin(){
+  const id=document.getElementById('adm-id').value.trim(),pw=document.getElementById('adm-pw').value.trim();
+  if(id===ADMIN_ID&&pw===ADMIN_PW){
+    document.getElementById('adm-err').textContent='';
+    showSc('sadm');renderAdm();
+  } else {
+    document.getElementById('adm-err').textContent='⚠ ACCESS DENIED';
+  }
+}
+
+function clearAllData(){
+  // confirm() is blocked in sandboxed iframes — use inline UI instead
+  const existing = document.getElementById('clear-confirm-bar');
+  if(existing){ existing.remove(); return; }
+
+  const bar = document.createElement('div');
+  bar.id = 'clear-confirm-bar';
+  bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;'+
+    'background:#1a0008;border-top:2px solid #FF3D71;padding:14px 20px;'+
+    'display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center';
+  bar.innerHTML =
+    '<span style="font-family:Orbitron,monospace;font-size:11px;color:#FF3D71;letter-spacing:.06em">'+
+    '⚠ DELETE ALL player data? This cannot be undone.</span>'+
+    '<button onclick="doDeleteAllData()" style="padding:8px 20px;background:#FF3D71;border:none;'+
+    'border-radius:6px;font-family:Orbitron,monospace;font-size:10px;font-weight:900;'+
+    'color:#fff;cursor:pointer;letter-spacing:.06em">YES, DELETE EVERYTHING</button>'+
+    '<button onclick="document.getElementById(&quot;clear-confirm-bar&quot;).remove()" '+
+    'style="padding:8px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);'+
+    'border-radius:6px;font-family:Orbitron,monospace;font-size:10px;color:rgba(255,255,255,.6);'+
+    'cursor:pointer">CANCEL</button>';
+  document.body.appendChild(bar);
+}
+
+function doDeleteAllData(){
+  const bar = document.getElementById('clear-confirm-bar');
+  if(bar) bar.remove();
+  // Wipe all game localStorage keys
+  ['oq7','oq7r','oq_pw_ts','oq_pw_unlocked'].forEach(k => localStorage.removeItem(k));
+  // Show success toast
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);'+
+    'z-index:9999;background:rgba(0,200,83,.15);border:1px solid rgba(0,200,83,.5);'+
+    'border-radius:10px;padding:12px 24px;font-family:Orbitron,monospace;font-size:11px;'+
+    'color:var(--g);letter-spacing:.08em';
+  toast.textContent = '✅ ALL DATA CLEARED';
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(), 2500);
+  renderAdm();
+}
+async function renderAdm(){
+  const q=(document.getElementById('adm-srch')?.value||'').toLowerCase();
+  const statusEl=document.getElementById('adm-live-status');
+  const tw=document.getElementById('adm-tw');
+  if(!tw)return;
+
+  // Fetch from Sheet
+  let sheetData=null;
+  if(SHEET_URL){
+    if(statusEl)statusEl.innerHTML='<span style="color:var(--gold)">&#x29D7; Loading&#8230;</span>';
+    try{const resp=await fetch(SHEET_URL+'?action=getAll',{cache:'no-store'});sheetData=await resp.json();}catch(e){}
+  }
+  if(sheetData?.players){
+    const s=gS();
+    sheetData.players.forEach(p=>{
+      if(!p.email)return;
+      const k=p.email.toLowerCase();
+      const ex=s[k]||{name:p.name,email:k,total:0,streak:0,days:{}};
+      if(p.days)Object.assign(ex.days,p.days);
+      ex.total=Object.values(ex.days).reduce((a,d)=>a+(d.pts||0),0);
+      ex.last=Math.max(...Object.keys(ex.days||{}).map(Number),0)||0;
+      s[k]=ex;
+    });
+    sS(s);
+  }
+
+  // Compute leaderboard score for each player
+  function lbScore(p){
+    let sc=0;
+    for(let d=1;d<=5;d++){
+      const dy=p.days?.[d];if(!dy)continue;
+      sc+=(dy.pts||0)*10;                                        // correct=1000, wrong=0
+      if(dy.onCorrectDay) sc+=500;                               // +500 answered on the day
+      if(dy.pts>0&&dy.timeTakenSec!=null) sc+=Math.max(0,600-dy.timeTakenSec); // speed bonus max+600
+    }
+    return sc;
+  }
+
+  function fmtTime(sec){
+    if(sec==null||sec===undefined)return'—';
+    if(sec<60)return sec+'s';
+    return Math.floor(sec/60)+'m '+( sec%60)+'s';
+  }
+  function fmtTS(tsIST){
+    if(!tsIST)return'—';
+    // "2026-06-09T12:04:37 IST" → "9 Jun 12:04"
+    try{
+      const dt=new Date(tsIST.replace(' IST',''));
+      return dt.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]+' '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
+    }catch{return tsIST.split('T')[1]?.substring(0,5)||'—';}
+  }
+
+  const all=Object.values(gS())
+    .map(p=>({...p,_lb:lbScore(p)}))
+    .sort((a,b)=>b._lb-a._lb);
+
+  const fil=all.filter(p=>(p.name||'').toLowerCase().includes(q));
+  const n=all.length;
+
+  const cnt=document.getElementById('adm-cnt');
+  if(cnt){cnt.textContent=n+' PLAYER'+(n===1?'':'S')+' · LIVE';cnt.style.color=n>0?'#80ffb0':'rgba(255,255,255,.4)';}
+  if(statusEl)statusEl.innerHTML=SHEET_URL
+    ?'<span style="color:#80ffb0">● LIVE — '+n+' player'+(n===1?'':'s')+'</span>'
+    :'<span style="color:rgba(255,215,0,.7)">⚠ No Sheet URL — local only</span>';
+
+  tw.innerHTML='';
+
+  // ── Column order: Rank · Name · LB Score · Total Pts · Levels Done · Survey
+  //                 then per-level: Pts | Completed At | Time Taken | On Day?
+  const DAYS=5;
+  const hdr=document.createElement('div');hdr.className='trow thdr';
+  const headers=['#','NAME','LB SCORE','TOTAL PTS','LEVELS','SURVEY'];
+  for(let d=1;d<=DAYS;d++){
+    headers.push('L'+d+' PTS','L'+d+' COMPLETED','L'+d+' TIME','L'+d+' ON DAY?');
+  }
+  headers.forEach(h=>{
+    const cel=document.createElement('div');cel.className='tcell';cel.textContent=h;hdr.appendChild(cel);
+  });
+  tw.appendChild(hdr);
+
+  if(!fil.length){
+    const empty=document.createElement('div');
+    empty.style.cssText='padding:32px;text-align:center;color:rgba(255,255,255,.3);font-family:Orbitron,monospace;font-size:10px;letter-spacing:.1em';
+    empty.textContent=SHEET_URL?'NO PLAYERS YET':'SHEET NOT CONFIGURED YET';
+    tw.appendChild(empty);
+    if(!SHEET_URL)tw.appendChild(makeSetupCard());
+    return;
+  }
+
+  fil.forEach((p,ri)=>{
+    const row=document.createElement('div');row.className='trow';
+    const levelsPlayed=Object.keys(p.days||{}).length;
+    const survey=p.days?Object.values(p.days).some(d=>d.elig):'';
+    // Rank medal for top 3
+    const rankLabel=ri===0?'🥇':(ri===1?'🥈':(ri===2?'🥉':(ri+1)));
+
+    const vals=[
+      rankLabel,
+      p.name||'—',
+      p._lb||0,
+      p.total||0,
+      levelsPlayed+'/'+DAYS,
+      survey?'✓ Eligible':'—',
+    ];
+
+    for(let d=1;d<=DAYS;d++){
+      const dy=p.days?.[d];
+      vals.push(
+        dy?(dy.pts>0?'✅ 100':'❌ 0'):'—',          // pts — clear correct/wrong
+        dy?fmtTS(dy.tsIST):'—',                      // completed at
+        dy?fmtTime(dy.timeTakenSec):'—',             // time taken
+        dy?(dy.onCorrectDay?'✅ Yes':'⚠ No'):'—'    // on correct day?
+      );
+    }
+
+    vals.forEach((v,vi)=>{
+      const cel=document.createElement('div');cel.className='tcell';
+      cel.textContent=v;cel.title=String(v);
+      // Colour coding
+      if(vi===2) cel.style.color='var(--gold)';           // LB score
+      if(vi===3) cel.style.color='#80ffb0';               // total pts
+      row.appendChild(cel);
+    });
+    tw.appendChild(row);
+  });
+}
+
+
+function makeSetupCard(){
+  const div=document.createElement('div');
+  div.style.cssText='background:rgba(0,180,255,.05);border:1px solid rgba(0,180,255,.25);border-radius:12px;padding:24px 20px;margin-top:16px;font-size:13px;line-height:2;color:rgba(255,255,255,.8)';
+  const appsScript=getAppsScriptCode();
+  div.innerHTML=
+    '<div style="font-family:Orbitron,monospace;font-size:11px;color:#00b4ff;font-weight:900;letter-spacing:.1em;margin-bottom:14px">🌐 SET UP LIVE DATABASE — ONE TIME, 5 MINUTES</div>'+
+    '<b style="color:#fff">Step 1</b> &#x2014; Go to <a href="https://script.google.com" target="_blank" style="color:#00b4ff">script.google.com</a> &#x2192; New project<br>'+
+    '<b style="color:#fff">Step 2</b> &#x2014; Delete all existing code. Paste the script below.<br>'+
+    '<b style="color:#fff">Step 3</b> &#x2014; <b style="color:#fff">Deploy &#x2192; New Deployment &#x2192; Web App</b><br>'+
+    '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Execute as: <b>Me</b> &nbsp;|&nbsp; Who has access: <b>Anyone</b><br>'+
+    '<b style="color:#fff">Step 4</b> &#x2014; Copy the URL and paste into <code style="background:rgba(0,180,255,.12);padding:2px 8px;border-radius:4px;color:#00b4ff">const SHEET_URL=&#39;...&#39;</code> in this file<br>'+
+    '<div style="margin-top:16px;background:rgba(0,0,0,.4);border-radius:8px;padding:14px;font-family:monospace;font-size:11px;color:#7df;white-space:pre;overflow-x:auto;cursor:pointer;border:1px solid rgba(0,180,255,.15);max-height:300px;overflow-y:auto" onclick="const r=document.createRange();r.selectNode(this);window.getSelection().removeAllRanges();window.getSelection().addRange(r)" title="Click to select all">'+
+    escHtml(appsScript)+'</div>';
+  return div;
+}
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function getAppsScriptCode(){
+return `// ═══════════════════════════════════════════════════════
+// Office Quest 2026 — Google Apps Script Backend
+// Paste this entire file into script.google.com
+// Deploy as Web App: Execute as Me, Access: Anyone
+// ═══════════════════════════════════════════════════════
+
+function doPost(e){
+  try{
+    const d = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // ── Save individual response (one row per answer) ───────────────
+    if(d.action === 'response'){
+      let sh = ss.getSheetByName('Responses');
+      if(!sh){
+        sh = ss.insertSheet('Responses');
+        sh.appendRow(['Timestamp IST','Name','Player ID','Day','Segment',
+                      'Answer','Survey Eligible','Time Taken (sec)','On Correct Day?']);
+        sh.setFrozenRows(1);
+        sh.getRange(1,1,1,9).setFontWeight('bold');
+      }
+      sh.appendRow([
+        d.tsIST || new Date().toISOString(),
+        d.name, d.email, d.day, d.seg, d.selText,
+        d.surveyElig ? 'Yes' : 'No',
+        d.timeTakenSec || '',
+        d.onCorrectDay ? 'Yes' : 'No'
+      ]);
+    }
+
+    // ── Save/update player record (one row per player) ──────────────
+    if(d.action === 'player' || d.action === 'register'){
+      let sh = ss.getSheetByName('Players');
+      if(!sh){
+        sh = ss.insertSheet('Players');
+        sh.appendRow([
+          'Player ID','Name','LB Score','Total Pts','Levels Done','Streak','Survey Eligible',
+          'L1 Pts','L1 Completed (IST)','L1 Time (sec)','L1 On Day?',
+          'L2 Pts','L2 Completed (IST)','L2 Time (sec)','L2 On Day?',
+          'L3 Pts','L3 Completed (IST)','L3 Time (sec)','L3 On Day?',
+          'L4 Pts','L4 Completed (IST)','L4 Time (sec)','L4 On Day?',
+          'L5 Pts','L5 Completed (IST)','L5 Time (sec)','L5 On Day?'
+        ]);
+        sh.setFrozenRows(1);
+        sh.getRange(1,1,1,27).setFontWeight('bold');
+      }
+
+      // Compute LB score server-side too
+      function lbScore(days){
+        let sc = 0;
+        for(let i = 1; i <= 5; i++){
+          const dy = days && days[i];
+          if(!dy) continue;
+          sc += (dy.pts || 0) * 10;
+          if(dy.onCorrectDay) sc += 500;
+          if(dy.pts > 0 && dy.timeTakenSec != null) sc += Math.max(0, 600 - dy.timeTakenSec);
+        }
+        return sc;
+      }
+
+      const rows = sh.getDataRange().getValues();
+      let rowIdx = rows.findIndex((r, i) => i > 0 && r[0] === d.email);
+      const levDone = Object.keys(d.days || {}).length;
+      const hasSurvey = d.days ? Object.values(d.days).some(dy => dy.elig) : false;
+
+      const row = [
+        d.email, d.name || '', lbScore(d.days), d.total || 0,
+        levDone + '/5', d.streak || 0, hasSurvey ? 'Yes' : 'No'
+      ];
+      for(let i = 1; i <= 5; i++){
+        const dy = d.days && d.days[i];
+        row.push(
+          dy ? (dy.pts > 0 ? 'Correct (100)' : 'Wrong (0)') : '',
+          dy ? (dy.tsIST || '') : '',
+          dy ? (dy.timeTakenSec || '') : '',
+          dy ? (dy.onCorrectDay ? 'Yes' : 'No') : ''
+        );
+      }
+
+      if(rowIdx < 0) sh.appendRow(row);
+      else sh.getRange(rowIdx + 1, 1, 1, row.length).setValues([row]);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ok: true}))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch(err){
+    return ContentService
+      .createTextOutput(JSON.stringify({ok: false, err: err.message}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// ── Read all data (called by admin panel) ───────────────────────────
+function doGet(e){
+  const action = (e && e.parameter && e.parameter.action) || '';
+  const cb = (e && e.parameter && e.parameter.callback) || '';
+
+  if(e && e.parameter && e.parameter.data){
+    try{
+      const fakeE = {postData:{contents:decodeURIComponent(e.parameter.data)}};
+      const res = doPost(fakeE);
+      if(cb){
+        return ContentService.createTextOutput(cb+'('+res.getContent()+')')
+          .setMimeType(ContentService.MimeType.JAVASCRIPT);
+      }
+      return res;
+    }catch(err){
+      if(cb){
+        return ContentService.createTextOutput(cb+'({"ok":false})')
+          .setMimeType(ContentService.MimeType.JAVASCRIPT);
+      }
+    }
+  }
+
+  if(action === 'getAll'){
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const players = [];
+    const responses = [];
+
+    try{
+      const sh = ss.getSheetByName('Players');
+      if(sh){
+        const rows = sh.getDataRange().getValues();
+        rows.slice(1).forEach(r => {
+          if(!r[0]) return; // skip empty rows
+          const p = {
+            email: r[0], name: r[1], _lb: r[2]||0, total: r[3]||0,
+            streak: r[5]||0, last: 0, days: {}
+          };
+          for(let i = 0; i < 5; i++){
+            const base = 7 + i * 4;
+            const ptsRaw = r[base];
+            if(ptsRaw === '' || ptsRaw === undefined || ptsRaw === null) continue;
+            const pts = String(ptsRaw).includes('Correct') ? 100 : 0;
+            p.days[i+1] = {
+              pts: pts,
+              tsIST: r[base+1] || '',
+              timeTakenSec: r[base+2] !== '' ? Number(r[base+2]) : null,
+              onCorrectDay: r[base+3] === 'Yes'
+            };
+            p.last = Math.max(p.last, i+1);
+          }
+          players.push(p);
+        });
+      }
+    } catch(err){}
+
+    try{
+      const sh = ss.getSheetByName('Responses');
+      if(sh){
+        const rows = sh.getDataRange().getValues();
+        rows.slice(1).forEach(r => {
+          responses.push({
+            tsIST: r[0], name: r[1], email: r[2],
+            day: r[3], seg: r[4], selText: r[5],
+            surveyElig: r[6] === 'Yes',
+            timeTakenSec: r[7] || null,
+            onCorrectDay: r[8] === 'Yes'
+          });
+        });
+      }
+    } catch(err){}
+
+    return ContentService
+      .createTextOutput(JSON.stringify({players, responses}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  return ContentService
+    .createTextOutput('Office Quest 2026 API — OK')
+    .setMimeType(ContentService.MimeType.TEXT);
+}`;
+}
+
+
+async function dlXLSX(){
+  const wb=XLSX.utils.book_new();
+  let sheetData=null;
+  if(SHEET_URL){try{const resp=await fetch(SHEET_URL+'?action=getAll',{cache:'no-store'});sheetData=await resp.json();}catch(e){}}
+  if(sheetData?.players){const s=gS();sheetData.players.forEach(p=>{if(!p.email)return;const k=p.email.toLowerCase();const ex=s[k]||{name:p.name,email:k,total:0,streak:0,days:{}};if(p.days)Object.assign(ex.days,p.days);ex.total=Object.values(ex.days).reduce((a,d)=>a+(d.pts||0),0);s[k]=ex;});sS(s);}
+  const allPlayers=Object.values(gS());
+  const sheetResponses=sheetData?.responses||[];
+  const allResponses=[...gR(),...sheetResponses].filter((r,i,a)=>a.findIndex(x=>x.email===r.email&&x.day===r.day)===i);
+
+  const sorted=allPlayers.sort((a,b)=>{
+    if((b.total||0)!==(a.total||0))return(b.total||0)-(a.total||0);
+    const ta=a.days?.[a.last||0]?.ts||Infinity;
+    const tb=b.days?.[b.last||0]?.ts||Infinity;
+    return ta-tb;
+  });
+  const sc=[['Rank','Name','Email','Total Pts','Streak','Survey Eligible',
+    ...Array.from({length:5},(_,i)=>'D'+(i+1)+' Pts'),
+    ...Array.from({length:5},(_,i)=>'D'+(i+1)+' Submitted (IST)'),
+    'Fastest Submission']];
+  sorted.forEach((p,rank)=>{
+    const el=Object.values(p.days||{}).some(d=>d.elig);
+    let fastestStr='';let fastestTs=Infinity;
+    for(let i=1;i<=5;i++){if(p.days?.[i]?.ts&&p.days[i].ts<fastestTs){fastestTs=p.days[i].ts;fastestStr='D'+i+' '+(p.days[i].tsIST||'');}}
+    const row=[rank+1,p.name,p.email,p.total||0,p.streak||0,el?'Yes':'No',
+      ...Array.from({length:5},(_,i)=>p.days?.[i+1]?.pts||''),
+      ...Array.from({length:5},(_,i)=>p.days?.[i+1]?.tsIST||''),
+      fastestStr];
+    sc.push(row);
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sc),'Leaderboard');
+
+  const rd=[['Submitted (IST)','Name','Email','Day','Segment','Answer','Survey Eligible']];
+  allResponses.sort((a,b)=>(a.tsIST||'')<(b.tsIST||'')?-1:1)
+    .forEach(r=>rd.push([r.tsIST||'',r.name,r.email,r.day,r.seg,r.selText,r.surveyElig?'Yes':'No']));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rd),'All Responses');
+  XLSX.writeFile(wb,'OfficeQuest_'+new Date().toISOString().split('T')[0]+'.xlsx');
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
+
+// ═══════════════════════════════════
+// CONTROLS
+// ═══════════════════════════════════
+window.addEventListener('keydown',e=>{
+  if(e.code==='ArrowLeft'||e.code==='KeyA')keys.l=true;
+  if(e.code==='ArrowRight'||e.code==='KeyD')keys.r=true;
+  if(e.code==='ArrowUp'||e.code==='KeyW'||e.code==='Space'){keys.u=true;e.preventDefault();}
+});
+window.addEventListener('keyup',e=>{
+  if(e.code==='ArrowLeft'||e.code==='KeyA')keys.l=false;
+  if(e.code==='ArrowRight'||e.code==='KeyD')keys.r=false;
+  if(e.code==='ArrowUp'||e.code==='KeyW'||e.code==='Space')keys.u=false;
+});
+['bl','br','bj'].forEach(id=>{
+  const dir=id==='bl'?'l':id==='br'?'r':'u',el=document.getElementById(id);
+  el.addEventListener('touchstart',e=>{e.preventDefault();keys[dir]=true;el.classList.add('pressed')},{passive:false});
+  el.addEventListener('touchend',e=>{e.preventDefault();keys[dir]=false;el.classList.remove('pressed')},{passive:false});
+  el.addEventListener('mousedown',()=>{keys[dir]=true;el.classList.add('pressed')});
+  el.addEventListener('mouseup',()=>{keys[dir]=false;el.classList.remove('pressed')});
+  el.addEventListener('mouseleave',()=>{keys[dir]=false;el.classList.remove('pressed')});
+});
+window.addEventListener('resize',()=>{if(document.getElementById('sg').classList.contains('active'))render()});
+// ═══════════════════════════════════════════════
+// SOUND ENGINE — Web Audio API, fully procedural
+// No external files. All sounds synthesised.
+// ═══════════════════════════════════════════════
+const SFX = (function(){
+  let ctx = null;
+  let muted = false;
+  let masterGain = null;
+
+  function getCtx(){
+    if(!ctx){
+      try {
+        ctx = new (window.AudioContext||window.webkitAudioContext)();
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.55;
+        masterGain.connect(ctx.destination);
+      } catch(e){ return null; }
+    }
+    if(ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  // ── Core synthesiser helpers ───────────────────
+  function osc(freq, type, start, dur, gainVal, dest, ctx){
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(gainVal, start);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(dest);
+    o.start(start); o.stop(start + dur + 0.01);
+    return { o, g };
+  }
+
+  function freqRamp(oNode, fromF, toF, start, end){
+    oNode.frequency.setValueAtTime(fromF, start);
+    oNode.frequency.exponentialRampToValueAtTime(toF, end);
+  }
+
+  function noise(dur, start, gainVal, filterFreq, dest, ctx){
+    const bufSize = ctx.sampleRate * dur;
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i=0;i<bufSize;i++) data[i] = (Math.random()*2-1);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filt = ctx.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.value = filterFreq;
+    filt.Q.value = 1.5;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(gainVal, start);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    src.connect(filt); filt.connect(g); g.connect(dest);
+    src.start(start); src.stop(start + dur + 0.01);
+  }
+
+  // ── Individual sound generators ────────────────
+
+  // 🪙 Collect item — bright rising chime
+  function playCollect(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    // Sparkle chord: three quick rising tones
+    const notes = [880, 1100, 1320];
+    notes.forEach((f,i) => {
+      const {o} = osc(f * 0.5, 'sine', now + i*0.04, 0.18, 0.25, masterGain, c);
+      freqRamp(o, f * 0.5, f, now + i*0.04, now + i*0.04 + 0.08);
+    });
+  }
+
+  // 🔓 All items collected / block unlocked — triumphant fanfare
+  function playUnlock(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    // Rising arpeggio
+    [523, 659, 784, 1047].forEach((f,i) => {
+      osc(f, 'square', now + i*0.08, 0.22, 0.18, masterGain, c);
+      osc(f * 2, 'sine', now + i*0.08, 0.22, 0.08, masterGain, c);
+    });
+    // Sustain chord at end
+    osc(1047, 'sine', now + 0.38, 0.5, 0.15, masterGain, c);
+    osc(784,  'sine', now + 0.38, 0.5, 0.10, masterGain, c);
+  }
+
+  // ❓ Block smash — classic Mario-like thunk + coin
+  function playBlockHit(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    // Low thud
+    const {o: o1} = osc(120, 'square', now, 0.12, 0.4, masterGain, c);
+    o1.frequency.exponentialRampToValueAtTime(60, now + 0.12);
+    // Coin sparkle
+    const {o: o2} = osc(1500, 'square', now + 0.05, 0.15, 0.18, masterGain, c);
+    o2.frequency.exponentialRampToValueAtTime(900, now + 0.20);
+    noise(0.08, now, 0.15, 400, masterGain, c);
+  }
+
+  // ✅ Answer submitted — positive confirmation
+  function playSubmit(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    // Two-tone affirm: do-sol-do
+    [523, 784, 1047].forEach((f,i) => {
+      osc(f, 'sine', now + i*0.12, 0.25, 0.22, masterGain, c);
+      osc(f, 'triangle', now + i*0.12, 0.25, 0.08, masterGain, c);
+    });
+  }
+
+  // 🏆 Day 10 finale — big celebration fanfare
+  function playFinale(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    // Full ascending scale + chord burst
+    const scale = [262, 294, 330, 349, 392, 440, 494, 523];
+    scale.forEach((f,i) => {
+      osc(f, 'square', now + i*0.07, 0.3, 0.15, masterGain, c);
+      if(i===7){
+        // Final chord
+        [523,659,784,1047].forEach(cf => {
+          osc(cf, 'sine', now + i*0.07, 0.8, 0.14, masterGain, c);
+        });
+      }
+    });
+    // Timpani-ish kick
+    noise(0.4, now + 0.55, 0.3, 200, masterGain, c);
+    const {o} = osc(80, 'sine', now + 0.55, 0.4, 0.4, masterGain, c);
+    o.frequency.exponentialRampToValueAtTime(40, now + 0.95);
+  }
+
+  // 👟 Land on ground — soft thud
+  function playLand(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    noise(0.06, now, 0.2, 180, masterGain, c);
+    const {o} = osc(90, 'sine', now, 0.1, 0.3, masterGain, c);
+    o.frequency.exponentialRampToValueAtTime(50, now + 0.1);
+  }
+
+  // 🦘 Jump — spring boing
+  function playJump(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    const {o} = osc(200, 'sine', now, 0.18, 0.22, masterGain, c);
+    o.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+  }
+
+  // 🔒 Wrong password / locked — low buzz
+  function playError(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    osc(180, 'sawtooth', now,      0.12, 0.25, masterGain, c);
+    osc(160, 'sawtooth', now+0.1,  0.12, 0.25, masterGain, c);
+    noise(0.1, now, 0.1, 300, masterGain, c);
+  }
+
+  // 🔓 Password correct — bright unlock chime
+  function playPasswordOk(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    [659, 784, 1047, 1319].forEach((f,i) => {
+      osc(f, 'sine', now + i*0.07, 0.25, 0.2, masterGain, c);
+    });
+    osc(1319, 'sine', now + 0.28, 0.4, 0.15, masterGain, c);
+  }
+
+  // 🏃 Footstep — subtle tick
+  let _lastStep = 0;
+  function playStep(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    if(now - _lastStep < 0.18) return; // throttle
+    _lastStep = now;
+    noise(0.04, now, 0.08, 900 + Math.random()*400, masterGain, c);
+  }
+
+  // 🌟 Confetti / celebration pop
+  function playCelebration(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    // Rapid random high pings
+    for(let i=0;i<5;i++){
+      const f = 600 + Math.random()*1400;
+      osc(f, 'sine', now + i*0.06, 0.12, 0.15, masterGain, c);
+    }
+  }
+
+  // 🔔 Day picker open — soft whoosh
+  function playWhoosh(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    noise(0.2, now, 0.12, 2000, masterGain, c);
+    const {o} = osc(400, 'sine', now, 0.22, 0.08, masterGain, c);
+    o.frequency.exponentialRampToValueAtTime(800, now + 0.22);
+  }
+
+  // 💬 Password modal open — soft pop
+  function playPop(){
+    const c = getCtx(); if(!c||muted) return;
+    const now = c.currentTime;
+    const {o} = osc(300, 'sine', now, 0.1, 0.2, masterGain, c);
+    o.frequency.exponentialRampToValueAtTime(600, now + 0.08);
+  }
+
+  // ── Mute toggle ─────────────────────────────────
+  function toggleMute(){
+    muted = !muted;
+    if(masterGain) masterGain.gain.value = muted ? 0 : 0.55;
+    return muted;
+  }
+
+  // ── First interaction unlock (browsers require gesture) ──
+  function unlock(){ getCtx(); }
+
+  return {
+    collect:    playCollect,
+    unlock:     playUnlock,
+    blockHit:   playBlockHit,
+    submit:     playSubmit,
+    finale:     playFinale,
+    land:       playLand,
+    jump:       playJump,
+    error:      playError,
+    passwordOk: playPasswordOk,
+    step:       playStep,
+    celebrate:  playCelebration,
+    whoosh:     playWhoosh,
+    pop:        playPop,
+    toggleMute, unlock,
+    get muted(){ return muted; }
+  };
+})();
+
+// ── Unlock audio context on first user interaction ──
+document.addEventListener('click', ()=>SFX.unlock(), {once:true});
+document.addEventListener('keydown', ()=>SFX.unlock(), {once:true});
+document.addEventListener('touchstart', ()=>SFX.unlock(), {once:true, passive:true});
+
+</script>
+
+
+<!-- PASSWORD UNLOCK MODAL - single instance, fixed position, very high z-index -->
+<div id="pw-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  z-index:9500;align-items:center;justify-content:center;padding:20px;
+  background:rgba(0,4,16,.95)">
+  <div style="background:#04091e;border:2px solid rgba(0,200,83,.5);border-radius:20px;
+    padding:32px 28px;max-width:min(400px,92vw);width:100%;text-align:center;
+    box-shadow:0 0 60px rgba(0,200,83,.2)">
+    <div id="pw-day-icon" style="font-size:2.6rem;margin-bottom:10px"></div>
+    <div id="pw-day-title" style="font-family:Orbitron,monospace;font-size:14px;
+      color:var(--g);font-weight:900;letter-spacing:.08em;margin-bottom:8px"></div>
+    <div style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:18px">
+      Enter the password posted on<br>
+      <strong style="color:var(--g)">GSD Hub Slack 💬</strong>
+    </div>
+    <input id="pw-input" type="text" autocomplete="off" placeholder="Enter password…"
+      style="width:100%;background:rgba(0,200,83,.06);border:2px solid rgba(0,200,83,.3);
+        border-radius:10px;padding:14px;font-family:Orbitron,monospace;font-size:18px;
+        color:var(--g);text-align:center;letter-spacing:.15em;outline:none;
+        margin-bottom:10px;text-transform:uppercase;box-sizing:border-box"
+      oninput="this.value=this.value.toUpperCase()"
+      onkeydown="if(event.keyCode===13)submitPassword()"/>
+    <div id="pw-err" style="color:#FF3D71;font-family:Orbitron,monospace;
+      font-size:10px;letter-spacing:.06em;min-height:18px;margin-bottom:14px"></div>
+    <div style="display:flex;gap:10px">
+      <button onclick="closePwModal()"
+        style="flex:1;padding:12px;background:rgba(255,255,255,.06);
+          border:1px solid rgba(255,255,255,.15);border-radius:10px;
+          font-family:Orbitron,monospace;font-size:10px;
+          color:rgba(255,255,255,.6);cursor:pointer">CANCEL</button>
+      <button onclick="submitPassword()"
+        style="flex:2;padding:12px;background:linear-gradient(135deg,#00c853,#00a651);
+          border:none;border-radius:10px;font-family:Orbitron,monospace;font-size:10px;
+          color:#000;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4)">
+        🔓 UNLOCK</button>
+    </div>
+  </div>
+</div>
+</body>
+</htmlconst DAY_ITEMS=[
+  // Day 2 — Office Environment
+  [{x:500,yAboveGrass:40,e:'💡',c:'#FFD700',label:'Lighting'},
+   {x:1100,yAboveGrass:145,e:'🌡️',c:'#FF5722',label:'Temperature'},
+   {x:1800,yAboveGrass:40,e:'🔇',c:'#607D8B',label:'Noise Level'},
+   {x:2500,yAboveGrass:148,e:'🌿',c:'#00c853',label:'Air Quality'},
+   {x:3200,yAboveGrass:42,e:'☕',c:'#a0522d',label:'Coffee Break'},
+   {x:3900,yAboveGrass:140,e:'🪟',c:'#00e5ff',label:'Natural Light'},
+   {x:4600,yAboveGrass:40,e:'🎯',c:'#FF3D71',label:'Focus Zone'}],
+  // Day 3 — Social & Culture
+  [{x:500,yAboveGrass:42,e:'🎯',c:'#FF3D71',label:'First Impression'},
+   {x:1100,yAboveGrass:148,e:'🏢',c:'#4a90d9',label:'Reception Area'},
+   {x:1800,yAboveGrass:42,e:'☕',c:'#a0522d',label:'Welcome Coffee'},
+   {x:2500,yAboveGrass:140,e:'🎨',c:'#aa00ff',label:'Office Vibe'},
+   {x:3200,yAboveGrass:40,e:'👔',c:'#00e5ff',label:'BCG Branding'},
+   {x:3900,yAboveGrass:145,e:'🌟',c:'#FFD700',label:'Culture'},
+   {x:4600,yAboveGrass:42,e:'🤝',c:'#00c853',label:'Interview Room'}],
+  // Day 4 — In-Office Experiences (meeting room journey)
+  [{x:500,yAboveGrass:42,e:'📅',c:'#4a90d9',label:'Room Booked'},
+   {x:1100,yAboveGrass:145,e:'🗺️',c:'#00c853',label:'Found the Room'},
+   {x:1800,yAboveGrass:40,e:'🖥️',c:'#00e5ff',label:'Screen Connect'},
+   {x:2500,yAboveGrass:148,e:'🎙️',c:'#aa00ff',label:'Audio Check'},
+   {x:3200,yAboveGrass:42,e:'📹',c:'#FF3D71',label:'Camera On'},
+   {x:3900,yAboveGrass:140,e:'⏰',c:'#FFD700',label:'Client Joins'},
+   {x:4600,yAboveGrass:40,e:'😤',c:'#ff8f00',label:'25min Stress'}],
+  // Day 5 — Digital & Signage
+  [{x:500,yAboveGrass:40,e:'🖥️',c:'#00e5ff',label:'Lobby Screen'},
+   {x:1100,yAboveGrass:148,e:'📅',c:'#4a90d9',label:'Events Board'},
+   {x:1800,yAboveGrass:42,e:'🗺️',c:'#00c853',label:'Floor Plan'},
+   {x:2500,yAboveGrass:140,e:'📢',c:'#FFD700',label:'Announcements'},
+   {x:3200,yAboveGrass:40,e:'🏛️',c:'#aa00ff',label:'Town Hall'},
+   {x:3900,yAboveGrass:145,e:'☕',c:'#a0522d',label:'Canteen Menu'},
+   {x:4600,yAboveGrass:42,e:'📡',c:'#FF3D71',label:'Live Updates'}],
+  // Day 6 — Big Picture
+  [{x:500,yAboveGrass:40,e:'📊',c:'#FFD700',label:'40 Ratings Done'},
+   {x:1100,yAboveGrass:148,e:'💭',c:'#aa00ff',label:'Your Thoughts'},
+   {x:1800,yAboveGrass:42,e:'✍️',c:'#00e5ff',label:'Open Text Box'},
+   {x:2500,yAboveGrass:140,e:'📬',c:'#00c853',label:'Submitted!'},
+   {x:3200,yAboveGrass:40,e:'👂',c:'#4a90d9',label:'GRE Team Reads'},
+   {x:3900,yAboveGrass:145,e:'🏢',c:'#FFD700',label:'Your Office'},
+   {x:4600,yAboveGrass:42,e:'🚀',c:'#FF3D71',label:'Change Happens'}],
+];
+let gemDefs=DAY_ITEMS[0];const DAY_PLATFORMS=[
+  [{x:400,y:100,w:180},{x:900,y:120,w:160},{x:1500,y:105,w:190},{x:2100,y:115,w:170},{x:2700,y:100,w:180},{x:3300,y:110,w:160},{x:3900,y:105,w:180},{x:4500,y:118,w:170}],
+  [{x:350,y:110,w:170},{x:850,y:95,w:180},{x:1450,y:120,w:160},{x:2050,y:105,w:190},{x:2650,y:115,w:170},{x:3250,y:100,w:180},{x:3850,y:110,w:160},{x:4450,y:105,w:180}],
+  [{x:500,y:105,w:190},{x:1000,y:115,w:170},{x:1600,y:100,w:180},{x:2200,y:120,w:160},{x:2800,y:105,w:190},{x:3400,y:115,w:170},{x:4000,y:100,w:180},{x:4600,y:110,w:160}],
+  [{x:450,y:115,w:180},{x:950,y:100,w:190},{x:1550,y:110,w:170},{x:2150,y:105,w:180},{x:2750,y:120,w:160},{x:3350,y:100,w:190},{x:3950,y:115,w:170},{x:4550,y:105,w:180}],
+  [{x:380,y:100,w:180},{x:880,y:118,w:165},{x:1480,y:105,w:185},{x:2080,y:112,w:170},{x:2680,y:100,w:180},{x:3280,y:115,w:165},{x:3880,y:108,w:185},{x:4480,y:100,w:170}],
+  [{x:420,y:112,w:175},{x:920,y:100,w:185},{x:1520,y:115,w:165},{x:2120,y:105,w:180},{x:2720,y:110,w:175},{x:3320,y:100,w:185},{x:3920,y:115,w:165},{x:4520,y:108,w:180}],
+];
+let platforms=DAY_PLATFORMS[0];>
